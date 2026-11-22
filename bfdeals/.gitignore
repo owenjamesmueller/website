@@ -1,0 +1,4 @@
+# third-party reference photos, downloaded HDRI and raw voice takes stay local
+refs/
+assets/hdri/
+voice_raw/

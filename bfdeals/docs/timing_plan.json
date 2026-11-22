@@ -1,0 +1,18 @@
+{
+ "_how": "Word indices count spoken words in docs/words.json, skipping [tags]. beats: name -> index of the first word of that beat. groups: [display tokens, word index per token, key-word position, index of the group's last spoken word].",
+ "trim": 0.0, "tempo": 1.0, "tail": 0.5,
+ "beats": {"build": 8, "guess": 13, "case": 16, "board": 22, "cpu": 27, "cta": 37, "aio": 44, "ram": 48, "psu": 52, "gpu": 56, "total": 62, "totalNum": 62, "launch": 64, "loop": 68},
+ "groups": [
+  [["Don't","buy","a"],[0,1,2],0,2], [["graphics","card"],[3,4],0,4], [["this","Black","Friday."],[5,6,7],1,7],
+  [["What's","a","real","deal,"],[9,10,11,12],2,12], [["and","what's","fake."],[13,14,15],2,15],
+  [["HYTE","Y70."],[16,17],1,18], [["Wait","for","$180."],[19,20,21],0,21],
+  [["Strix","B850."],[22,23],1,24], [["$50","off."],[25,26],0,26],
+  [["Ryzen","9800X3D."],[27,28],1,32], [["Lowest","in","a","year."],[33,34,35,36],0,36],
+  [["Comment","your","budget."],[37,38,39],2,39], [["I'll","build","it","next."],[40,41,42,43],1,43],
+  [["Kraken","Elite."],[44,45],1,45], [["$60","off."],[46,47],0,47],
+  [["Dominator","RAM?"],[48,49],1,49], [["Skip","it."],[50,51],0,51],
+  [["Corsair","Shift."],[52,53],1,53], [["$40","off."],[54,55],0,55],
+  [["And","the","RTX","5080?"],[56,57,58,61],3,61], [["$2,199."],[62],0,63], [["Launch","price?"],[64,65],1,65], [["$999."],[66],0,67],
+  [["So","whatever","you","do…"],[68,69,70,71],1,71]
+ ]
+}
