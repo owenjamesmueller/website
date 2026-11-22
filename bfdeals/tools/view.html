@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Test page for the check tools: same stage, fonts at CSS 1080x1920. ?part=<name> builds one part alone; no part = the whole film world. -->
+<html><head><meta charset="UTF-8">
+<style>
+  @font-face { font-family: "Manrope"; font-weight: 200 800; src: url("../assets/fonts/manrope-800.woff2") format("woff2"); }
+  @font-face { font-family: "PW Mono"; font-weight: 100 800; src: url("../assets/fonts/jbmono-700.woff2") format("woff2"); }
+  html, body { margin: 0; background: #0b0c0e; } canvas { width: 1080px; height: 1920px; display: block; }
+</style>
+<script src="../assets/beats.js"></script>
+<script type="importmap">{ "imports": { "three": "../assets/vendor/three/three.module.js", "three/addons/": "../assets/vendor/three/addons/" } }</script>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+  await document.fonts.load('800 40px Manrope'); await document.fonts.load('700 20px "PW Mono"'); await document.fonts.ready;
+  const q = new URLSearchParams(location.search), part = q.get("part");
+  if (part) {
+    const { createStage } = await import("../assets/stage.js"), { materials } = await import("../assets/lib.js"), P = await import("../assets/parts.js");
+    const S = await createStage(document.getElementById("c"), "../"); const M = materials(), A = { rgb: [] };
+    const g = P.build(part, M, A); S.scene.add(g);
+    for (const m of A.rgb) m.emissiveIntensity = m.userData.k;
+    const bb = new S.THREE.Box3().setFromObject(g), c = bb.getCenter(new S.THREE.Vector3()), sz = bb.getSize(new S.THREE.Vector3());
+    g.position.sub(c); g.position.y += sz.y / 2 + 0.25;          // float it 25 cm over the cove floor
+    await S.renderer.compileAsync(S.scene, S.camera);
+    window.__view = (az, el, distK = 1) => { const R = Math.max(sz.x, sz.y * 0.6, sz.z) * 4.2 * distK, ty = sz.y / 2 + 0.25;
+      S.frame([Math.sin(az) * Math.cos(el) * R, ty + Math.sin(el) * R, Math.cos(az) * Math.cos(el) * R], [0, ty, 0]); };
+  } else {
+    window.__world = { clock: { t: 0 }, base: "../" }; let done; const p = new Promise((r) => (done = r)); window.__world.ready = done;
+    await import("../assets/main.js"); await p;
+  }
+  window.__ready = true;
+</script></body></html>

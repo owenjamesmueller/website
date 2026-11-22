@@ -1,0 +1,100 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; font-weight: 200 800; src: url("assets/fonts/manrope-800.woff2") format("woff2"); }
+    @font-face { font-family: "PW Mono"; font-weight: 100 800; src: url("assets/fonts/jbmono-700.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .card { position: absolute; box-sizing: border-box; padding: 26px 34px 24px; border-radius: 16px; background: rgba(17,18,20,.76); border: 1px solid rgba(255,255,255,.08); color: #f1efe9; }
+    .kick { font: 700 22px/1 "PW Mono", monospace; letter-spacing: .18em; color: #f2c89e; margin-bottom: 14px; white-space: nowrap; }
+    .sub { margin-top: 14px; font: 500 22px/1.35 "PW Mono", monospace; letter-spacing: .07em; color: rgba(241,239,233,.72); white-space: nowrap; }
+    .sub b { color: #f2c89e; font-weight: 700; }
+    .hd { display: flex; justify-content: space-between; font: 700 19px/1 "PW Mono", monospace; letter-spacing: .16em; }
+    .hd .l { color: #f2c89e; } .hd .r { color: rgba(241,239,233,.5); letter-spacing: .1em; }
+    .bs-head, .bs-row, .bs-foot { display: grid; grid-template-columns: 104px 1fr 150px 118px; align-items: center; column-gap: 10px; }
+    .bs-head { margin-top: 22px; padding-bottom: 12px; border-bottom: 2px solid rgba(241,239,233,.22); font: 700 17px/1 "PW Mono", monospace; letter-spacing: .18em; color: rgba(241,239,233,.45); }
+    .bs-row { opacity: 0; height: 64px; border-bottom: 1px solid rgba(241,239,233,.09); }
+    .bs-k { font: 700 17px/1 "PW Mono", monospace; letter-spacing: .14em; color: rgba(241,239,233,.5); }
+    .bs-v { display: flex; flex-direction: column; gap: 5px; white-space: nowrap; }
+    .bs-v i { font: 500 15px/1 "PW Mono", monospace; font-style: normal; letter-spacing: .14em; text-transform: uppercase; color: rgba(241,239,233,.5); }
+    .bs-v span { font: 700 27px/1 "Manrope", sans-serif; color: #f1efe9; }
+    .r { text-align: right; font-variant-numeric: tabular-nums; }
+    .bs-p { font: 500 25px/1 "PW Mono", monospace; color: #f1efe9; }
+    .bs-d { font: 700 19px/1 "PW Mono", monospace; letter-spacing: .08em; color: rgba(241,239,233,.75); }
+    .bs-row.hot .bs-d, .bs-row.hot .bs-p { color: #f2c89e; }
+    .bs-foot { opacity: 0; padding-top: 16px; }
+    .bs-foot .l { grid-column: 1 / 3; font: 700 17px/1 "PW Mono", monospace; letter-spacing: .16em; color: rgba(241,239,233,.55); }
+    .bs-foot .r { grid-column: 3 / 5; font: 700 25px/1 "PW Mono", monospace; color: #f2c89e; }
+  </style>
+  <div id="root" data-composition-id="cards" data-width="1080" data-height="1920">
+    <!-- frame 0 (and the loop's last frame): the claim, over the floating exploded build -->
+    <div id="c-hook" class="card clip" data-start="0" data-duration="32.44" style="left: 80px; top: 200px; width: 860px; padding: 30px 38px 28px;">
+      <div class="kick">BLACK FRIDAY 2026 · REAL vs FAKE DEALS</div>
+      <div style="font: 800 86px/1.0 'Manrope', sans-serif; letter-spacing: -.03em; white-space: nowrap;">Don't buy the GPU.</div>
+      <div class="sub">RTX 5080 · $999 AT LAUNCH · <b>$2,199 NOW</b></div>
+    </div>
+    <!-- CTA ~47 % in: talk to the viewer, press subscribe -->
+    <div id="c-cta" class="card clip" data-start="0" data-duration="32.44" style="opacity: 0; left: 90px; top: 440px; width: 850px;">
+      <div class="kick">YOUR TURN</div>
+      <div style="font: 800 56px/1.05 'Manrope', sans-serif; white-space: nowrap;">Comment your budget.</div>
+      <div class="sub">I'LL BUILD IT <b>NEXT</b> · REAL DEALS ONLY</div>
+      <div style="display: flex; align-items: center; gap: 18px; margin-top: 18px;">
+        <div id="c-subbtn" style="position: relative; width: 270px; height: 56px; border-radius: 28px; background: #f2c89e; transform-origin: 50% 50%;">
+          <span id="c-sub-a" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 800 25px/1 'Manrope', sans-serif; letter-spacing: .06em; color: #141416;">SUBSCRIBE</span>
+          <span id="c-sub-b" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 800 25px/1 'Manrope', sans-serif; letter-spacing: .06em; color: #f1efe9; opacity: 0;">SUBSCRIBED</span>
+          <div id="c-tap" style="position: absolute; left: 175px; top: 8px; width: 40px; height: 40px; border-radius: 50%; border: 3px solid rgba(241,239,233,.9); opacity: 0;"></div>
+        </div>
+        <div class="sub" style="margin-top: 0; font-size: 20px;">SO YOU SEE <b>YOUR</b> BUILD</div>
+      </div>
+    </div>
+    <!-- payoff: the GPU price, launch price, then the verdict sheet -->
+    <div id="c-pay" class="card clip" data-start="0" data-duration="32.44" style="opacity: 0; left: 68px; top: 250px; width: 872px; padding: 30px 34px 26px; background: rgba(13,14,16,.88);">
+      <div class="hd"><span class="l">RTX 5080 · CHEAPEST NEW</span><span class="r">NEWEGG · NOV 20, 2026</span></div>
+      <div style="display: flex; align-items: baseline; gap: 22px; margin-top: 12px; white-space: nowrap;">
+        <span id="c-now" style="opacity: 0; font: 800 128px/1 'Manrope', sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums;">$2,199</span>
+        <span id="c-launch" style="opacity: 0; font: 700 26px/1.3 'PW Mono', monospace; color: rgba(241,239,233,.7); letter-spacing: .06em;">LAUNCH <span style="color:#f1efe9">$999</span><br><b style="color:#f2c89e">+120%</b> · NOT A DEAL</span>
+      </div>
+      <div id="c-sheet">
+        <div class="bs-head"><span>PART</span><span>MODEL</span><span class="r">BF PRICE</span><span class="r">CALL</span></div>
+        <div class="bs-row"><div class="bs-k">CASE</div><div class="bs-v"><i>HYTE</i><span>Y70 Snow White</span></div><div class="bs-p r">$219.99</div><div class="bs-d r">WAIT</div></div>
+        <div class="bs-row"><div class="bs-k">BOARD</div><div class="bs-v"><i>ASUS ROG</i><span>Strix B850-A</span></div><div class="bs-p r">$239.99</div><div class="bs-d r">−$50</div></div>
+        <div class="bs-row"><div class="bs-k">CPU</div><div class="bs-v"><i>AMD</i><span>Ryzen 7 9800X3D</span></div><div class="bs-p r">$399.99</div><div class="bs-d r">−$70</div></div>
+        <div class="bs-row"><div class="bs-k">COOLER</div><div class="bs-v"><i>NZXT</i><span>Kraken Elite 360</span></div><div class="bs-p r">$239.99</div><div class="bs-d r">−$60</div></div>
+        <div class="bs-row"><div class="bs-k">RAM</div><div class="bs-v"><i>Corsair</i><span>Dominator 32GB</span></div><div class="bs-p r">$694.99</div><div class="bs-d r">SKIP</div></div>
+        <div class="bs-row"><div class="bs-k">PSU</div><div class="bs-v"><i>Corsair</i><span>RM850x Shift</span></div><div class="bs-p r">$129.99</div><div class="bs-d r">−$40</div></div>
+        <div class="bs-row hot"><div class="bs-k">GPU</div><div class="bs-v"><i>Gigabyte</i><span>RTX 5080 AERO</span></div><div class="bs-p r">$2,199</div><div class="bs-d r">FAKE</div></div>
+        <div id="c-foot" class="bs-foot"><span class="l">REAL DEALS SAVE $220</span><span class="r">GPU +$1,200</span></div>
+      </div>
+    </div>
+    <!-- silent end card while the loop line plays; gone before the last frame -->
+    <div id="c-end" class="card clip" data-start="0" data-duration="32.44" style="opacity: 0; left: 90px; top: 1040px; width: 850px; padding: 16px 24px;">
+      <div class="sub" style="margin-top: 0; font-size: 24px;">PART 2 = <b>YOUR</b> BUDGET · COMMENT IT + <b>SUBSCRIBE</b></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const B = window.BEATS, tl = gsap.timeline({ paused: true });
+      const cardIn = (id, t) => tl.fromTo(id, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, t);
+      const cardOut = (id, t) => tl.to(id, { opacity: 0, y: -10, duration: 0.2, ease: "power2.in" }, t);
+      // frame 0: the claim is already on screen; it leaves with the take-apart and returns on the loop's last frames
+      tl.set("#c-hook", { opacity: 1 }, 0); cardOut("#c-hook", B.build + 0.45);
+      tl.fromTo("#c-hook", { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, B.DUR - 0.36);
+      // CTA while the voice asks; the button is pressed: tap ring, squash, flips to SUBSCRIBED
+      cardIn("#c-cta", B.cta + 0.05); cardOut("#c-cta", B.aio + 0.1);
+      const P0 = B.cta + 1.25;
+      tl.fromTo("#c-tap", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out", immediateRender: false }, P0 - 0.1);
+      tl.to("#c-tap", { opacity: 0, scale: 1.8, duration: 0.3, ease: "power2.out" }, P0 + 0.04);
+      tl.to("#c-subbtn", { scale: 0.93, duration: 0.07, ease: "power2.in" }, P0);
+      tl.to("#c-subbtn", { scale: 1, backgroundColor: "#3a3b40", duration: 0.22, ease: "back.out(2.5)" }, P0 + 0.07);
+      tl.to("#c-sub-a", { opacity: 0, duration: 0.1 }, P0 + 0.06); tl.to("#c-sub-b", { opacity: 1, duration: 0.14 }, P0 + 0.1);
+      // payoff: $2,199 lands with the word, then the launch price, then the sheet rows
+      cardIn("#c-pay", B.total - 0.12);
+      tl.fromTo("#c-now", { opacity: 0, y: 12, scale: 1.08 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "power3.out", immediateRender: false, transformOrigin: "0% 100%" }, B.total);
+      tl.fromTo("#c-launch", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, B.launch + 0.6);
+      tl.fromTo("#c-sheet .bs-row", { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: 0.18, stagger: 0.07, ease: "power2.out", immediateRender: false }, B.total + 0.45);
+      tl.fromTo("#c-foot", { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, B.launch + 0.95);
+      cardOut("#c-pay", B.loop + 0.1);
+      tl.fromTo("#c-end", { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, B.loop + 0.3);
+      tl.to("#c-end", { opacity: 0, duration: 0.2 }, B.DUR - 0.62);
+      window.__timelines = window.__timelines || {}; window.__timelines["cards"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,97 @@
+<!doctype html>
+<!--
+  "Don't buy a GPU this Black Friday" (Peach World 3D), 1080x1920, 60 fps. Built fresh for this video.
+  The 3D world (assets/main.js) is drawn by render(t) from one linear GSAP clock; beats come from assets/beats.js (tools/retime.py).
+  World-anchored verdict labels live here; tracker, cards and captions are sub-compositions. Sound effects are a separate track (sfx/).
+-->
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/beats.js"></script>
+<script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }</script>
+<style>
+  @font-face { font-family: "Manrope"; font-weight: 200 800; src: url("assets/fonts/manrope-800.woff2") format("woff2"); }
+  @font-face { font-family: "PW Mono"; font-weight: 100 800; src: url("assets/fonts/jbmono-700.woff2") format("woff2"); }
+  :root { --accent:#f2c89e; --ink:#f1efe9; --plate:rgba(17,18,20,.76); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:#0b0c0e; }
+  #root { position:relative; width:100%; height:100%; }
+  #bg { position:absolute; inset:0; background:#0b0c0e; }
+  #world-canvas { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+  #scrim { position:absolute; left:0; top:0; width:1080px; height:440px; pointer-events:none; background:linear-gradient(180deg, rgba(11,12,14,.9) 0%, rgba(11,12,14,.6) 55%, rgba(11,12,14,0) 100%); }
+  .wl { position:absolute; inset:0; pointer-events:none; }
+  .wl svg { position:absolute; inset:0; width:1080px; height:1920px; overflow:visible; }
+  .wl svg line, .wl svg circle { opacity:0; }
+  .wl-plate { opacity:0; position:absolute; left:0; top:0; padding:12px 18px 12px 22px; background:var(--plate); border:1px solid rgba(255,255,255,.08); border-radius:8px;
+    font:500 28px/1 "PW Mono", monospace; color:var(--ink); white-space:nowrap; }
+  .wl-plate b { display:block; margin-bottom:9px; font:700 21px/1 "PW Mono", monospace; letter-spacing:.14em; color:rgba(241,239,233,.62); }
+  .wl-plate s { color:rgba(241,239,233,.42); text-decoration-thickness:2px; }
+  .wl-plate i { font-style:normal; font-weight:700; color:var(--accent); }
+  .wl-plate::before { content:""; position:absolute; left:0; top:8px; bottom:8px; width:4px; border-radius:2px; background:var(--accent); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="32.44" data-width="1080" data-height="1920">
+  <div id="bg" class="clip" data-start="0" data-duration="32.44" data-track-index="0" style="z-index:1"></div>
+  <canvas id="world-canvas" class="clip" data-start="0" data-duration="32.44" data-track-index="1" width="1080" height="1920" style="z-index:2"></canvas>
+  <div id="scrim" class="clip" data-start="0" data-duration="32.44" data-track-index="2" data-layout-ignore style="z-index:5"></div>
+  <div id="lb-case" class="wl clip" data-start="0" data-duration="32.44" data-track-index="4" style="z-index:7">
+    <svg viewBox="0 0 1080 1920"><line id="lb-case-line" stroke="#f1efe9" stroke-width="1.5"/><circle id="lb-case-ring" r="9" fill="none" stroke="#f1efe9" stroke-width="2.5"/></svg>
+    <div id="lb-case-plate" class="wl-plate"><b>HYTE · Y70 SNOW WHITE</b>$219.99 · <i>WAIT FOR $180</i></div>
+  </div>
+  <div id="lb-board" class="wl clip" data-start="0" data-duration="32.44" data-track-index="4" style="z-index:7">
+    <svg viewBox="0 0 1080 1920"><line id="lb-board-line" stroke="#f1efe9" stroke-width="1.5"/><circle id="lb-board-ring" r="9" fill="none" stroke="#f1efe9" stroke-width="2.5"/></svg>
+    <div id="lb-board-plate" class="wl-plate"><b>ASUS ROG · STRIX B850-A</b><s>$289.99</s> $239.99 · <i>DEAL</i></div>
+  </div>
+  <div id="lb-cpu" class="wl clip" data-start="0" data-duration="32.44" data-track-index="4" style="z-index:7">
+    <svg viewBox="0 0 1080 1920"><line id="lb-cpu-line" stroke="#f1efe9" stroke-width="1.5"/><circle id="lb-cpu-ring" r="9" fill="none" stroke="#f1efe9" stroke-width="2.5"/></svg>
+    <div id="lb-cpu-plate" class="wl-plate"><b>AMD · RYZEN 7 9800X3D</b><s>$469.99</s> $399.99 · <i>DEAL</i></div>
+  </div>
+  <div id="lb-aio" class="wl clip" data-start="0" data-duration="32.44" data-track-index="4" style="z-index:7">
+    <svg viewBox="0 0 1080 1920"><line id="lb-aio-line" stroke="#f1efe9" stroke-width="1.5"/><circle id="lb-aio-ring" r="9" fill="none" stroke="#f1efe9" stroke-width="2.5"/></svg>
+    <div id="lb-aio-plate" class="wl-plate"><b>NZXT · KRAKEN ELITE 360</b><s>$299.99</s> $239.99 · <i>DEAL</i></div>
+  </div>
+  <div id="lb-ram" class="wl clip" data-start="0" data-duration="32.44" data-track-index="4" style="z-index:7">
+    <svg viewBox="0 0 1080 1920"><line id="lb-ram-line" stroke="#f1efe9" stroke-width="1.5"/><circle id="lb-ram-ring" r="9" fill="none" stroke="#f1efe9" stroke-width="2.5"/></svg>
+    <div id="lb-ram-plate" class="wl-plate"><b>CORSAIR · DOMINATOR 32GB</b>$694.99 · <i>SKIP</i></div>
+  </div>
+  <div id="lb-psu" class="wl clip" data-start="0" data-duration="32.44" data-track-index="4" style="z-index:7">
+    <svg viewBox="0 0 1080 1920"><line id="lb-psu-line" stroke="#f1efe9" stroke-width="1.5"/><circle id="lb-psu-ring" r="9" fill="none" stroke="#f1efe9" stroke-width="2.5"/></svg>
+    <div id="lb-psu-plate" class="wl-plate"><b>CORSAIR · RM850x SHIFT</b><s>$169.99</s> $129.99 · <i>DEAL</i></div>
+  </div>
+  <div id="tracker" data-composition-id="tracker" data-composition-src="compositions/tracker.html"
+    data-start="0" data-duration="32.44" data-track-index="5" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:8"></div>
+  <div id="cards" data-composition-id="cards" data-composition-src="compositions/cards.html"
+    data-start="0" data-duration="32.44" data-track-index="6" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:8"></div>
+  <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
+    data-start="0" data-duration="32.44" data-track-index="7" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:9"></div>
+  <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="32.44" data-track-index="8" data-volume="1"></audio>
+</div>
+<script>
+(function () {
+  var B = window.BEATS, DUR = B.DUR, clock = { t: 0 }, world = { clock: clock, render: null };
+  window.__world = world;
+  window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+  window.__hf.buildReady.world = new Promise(function (r) { world.ready = r; });
+  var tl = gsap.timeline({ paused: true });
+  tl.to(clock, { t: DUR, duration: DUR, ease: "none", onUpdate: function () { if (world.render) world.render(clock.t); } }, 0);
+  function label(id, t, out) {
+    tl.fromTo("#" + id + "-ring", { scale: 0, opacity: 1, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.14, ease: "back.out(2)" }, t);
+    tl.fromTo("#" + id + "-line", { opacity: 0 }, { opacity: 1, duration: 0.12 }, t + 0.06);
+    tl.fromTo("#" + id + "-plate", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.22, ease: "power3.out" }, t + 0.12);
+    tl.to(["#" + id + "-ring", "#" + id + "-line", "#" + id + "-plate"], { opacity: 0, duration: 0.2, ease: "power2.in" }, out);
+  }
+  // one verdict plate per part, the moment it lands; gone before the next part arrives
+  label("lb-case", B.case + 0.3, B.board - 0.15);
+  label("lb-board", B.board + 1.1, B.cpu + 0.3);
+  label("lb-cpu", B.cpu + 1.5, B.cta - 0.1);
+  label("lb-aio", B.aio + 1.3, B.ram - 0.2);
+  label("lb-ram", B.ram + 1.3, B.psu - 0.15);
+  label("lb-psu", B.psu + 1.4, B.gpu - 0.3);
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+})();
+</script>
+<script type="module" src="assets/main.js"></script>
+</body>
+</html>

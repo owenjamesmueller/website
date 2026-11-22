@@ -38,3 +38,10 @@ Reference photos so far, 45 of the **exact** models (Newegg image CDN), in `refs
 - cpu/19-113-877 ×3.
 
 Still to collect: the motherboard (ROG gallery CDN) and more RAM and CPU angles (Club386 review photos).
+
+## Layout (world metres, case at the origin; x rear→front, y up, z tray→glass)
+- Case 470 × 470 × 320 mm, chamfered glass corner 60 mm legs, tray at z = −0.006, floor y = 0.045, top y = 0.445.
+- Board PCB top-left (I/O corner) at (−0.205, 0.372, 0); socket centre (−0.076, 0.283). Measured layout: refs/board/b_08 at 4.15 px/mm.
+- Radiator on top, centre (−0.015, 0.4275, 0.0805); tubes run under the DIMMs and up the front, clear of the corner glass.
+- GPU vertical, centre (−0.074, 0.127, 0.113), fans to the glass, bracket in the rear wall's 4 vertical slots, fingers in the floor riser connector.
+- PSU standing in the rear chamber, centre (−0.152, 0.122, −0.102): fan toward the vented side panel, Shift sockets up, AC inlet out the rear.

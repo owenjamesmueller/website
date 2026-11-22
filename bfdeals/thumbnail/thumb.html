@@ -1,0 +1,20 @@
+<!doctype html>
+<!-- Shorts thumbnail (1080x1920): the video's own hero render + exactly three text elements. Shot by tools/thumbshot.cjs -> thumbnail/bfdeals_thumb.jpg -->
+<html><head><meta charset="UTF-8">
+<style>
+  @font-face { font-family: "Manrope"; font-weight: 200 800; src: url("../assets/fonts/manrope-800.woff2") format("woff2"); }
+  @font-face { font-family: "PW Mono"; font-weight: 100 800; src: url("../assets/fonts/jbmono-700.woff2") format("woff2"); }
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0c0e; }
+  #hero { position: absolute; inset: 0; background: url("hero.png") center / cover; filter: brightness(1.18) contrast(1.06); }
+  #glow { position: absolute; left: 140px; top: 900px; width: 820px; height: 820px; border-radius: 50%; background: radial-gradient(closest-side, rgba(242,200,158,.16), rgba(242,200,158,0)); mix-blend-mode: screen; }
+  #shade { position: absolute; left: 0; top: 0; width: 1080px; height: 980px; background: linear-gradient(180deg, rgba(8,9,11,.82) 0%, rgba(8,9,11,.55) 60%, rgba(8,9,11,0) 100%); }
+  #num { position: absolute; left: 70px; top: 250px; font: 800 236px/1 "Manrope", sans-serif; letter-spacing: -.045em; color: #fff; white-space: nowrap; }
+  #num span { font-size: 96px; letter-spacing: -.01em; color: #f2c89e; margin-left: 16px; }
+  #ctx { position: absolute; left: 80px; top: 548px; font: 700 40px/1 "PW Mono", monospace; letter-spacing: .14em; color: rgba(255,255,255,.7); white-space: nowrap; }
+  #tag { position: absolute; left: 80px; top: 640px; padding: 14px 30px 18px; border-radius: 14px; background: #f2c89e; color: #141416; font: 800 104px/1 "Manrope", sans-serif; letter-spacing: -.02em; transform: rotate(-2.5deg); transform-origin: 0 50%; white-space: nowrap; }
+</style></head>
+<body><div id="hero"></div><div id="glow"></div><div id="shade"></div>
+<div id="num">$2,199<span>NOW</span></div>
+<div id="ctx">RTX 5080 · BLACK FRIDAY</div>
+<div id="tag">DON'T BUY IT</div>
+</body></html>

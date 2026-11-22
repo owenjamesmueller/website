@@ -1,4 +1,12 @@
-# third-party reference photos, downloaded HDRI and raw voice takes stay local
+# third-party reference photos, downloaded HDRI, raw voice takes and generated outputs stay local
 refs/
 assets/hdri/
 voice_raw/
+stills/
+tools/shots/
+deliver/
+renders/
+.hyperframes/
+sfx/*.wav
+thumbnail/hero.png
+thumbnail/feed_check_360.jpg

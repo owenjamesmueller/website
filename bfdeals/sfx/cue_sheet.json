@@ -1,0 +1,836 @@
+[
+ {
+  "t": 2.74,
+  "file": "snap/sw-switch-hard-off.wav",
+  "gain": -3,
+  "note": "RGB off"
+ },
+ {
+  "t": 3.17,
+  "file": "ui/sw-modal-close-fall.wav",
+  "gain": -9,
+  "note": "hook card leaves"
+ },
+ {
+  "t": 3.54,
+  "file": "swish/air_woosh_mixkit-1489.wav",
+  "gain": -9,
+  "note": "part 1 sweeps out"
+ },
+ {
+  "t": 3.65,
+  "file": "swish/fast_small_sweep_transition_mixkit-166.wav",
+  "gain": -10,
+  "note": "part 2 sweeps out"
+ },
+ {
+  "t": 3.76,
+  "file": "swish/quick_swoosh_accent_mixkit-1464.wav",
+  "gain": -9,
+  "note": "part 3 sweeps out"
+ },
+ {
+  "t": 3.87,
+  "file": "swish/short_wind_swoosh_mixkit-1461.wav",
+  "gain": -10,
+  "note": "part 4 sweeps out"
+ },
+ {
+  "t": 3.98,
+  "file": "swish/sw-delete-soft-swipe.wav",
+  "gain": -9,
+  "note": "part 5 sweeps out"
+ },
+ {
+  "t": 4.09,
+  "file": "swish/sw-drawer-close.wav",
+  "gain": -10,
+  "note": "part 6 sweeps out"
+ },
+ {
+  "t": 4.2,
+  "file": "swish/sw-hover-airy-brush.wav",
+  "gain": -9,
+  "note": "part 7 sweeps out"
+ },
+ {
+  "t": 4.13,
+  "file": "ui/sw-popover-pop.wav",
+  "gain": -9,
+  "note": "savings meter"
+ },
+ {
+  "t": 4.16,
+  "file": "whoosh/air_zoom_vacuum_mixkit-2608.wav",
+  "gain": -12,
+  "note": "camera to case"
+ },
+ {
+  "t": 5.3,
+  "file": "ui/sw-tab-switch.wav",
+  "gain": -10,
+  "note": "tracker steps"
+ },
+ {
+  "t": 5.3,
+  "file": "swish/sw-hover-soft.wav",
+  "gain": -8,
+  "note": "glass slides on"
+ },
+ {
+  "t": 5.6,
+  "file": "snap/safe_lock_mixkit-2853.wav",
+  "gain": -5,
+  "note": "glass seats"
+ },
+ {
+  "t": 5.7,
+  "file": "ui/sw-select-item.wav",
+  "gain": -4,
+  "note": "case label"
+ },
+ {
+  "t": 8.59,
+  "file": "swish/sw-message-sent-swish.wav",
+  "gain": -9,
+  "note": "glass off"
+ },
+ {
+  "t": 8.79,
+  "file": "whoosh/cinematic_transition_wind_swoosh_mixkit-1468.wav",
+  "gain": -13,
+  "note": "camera to board"
+ },
+ {
+  "t": 8.87,
+  "file": "swish/sw-swipe.wav",
+  "gain": -6,
+  "note": "board in"
+ },
+ {
+  "t": 9.74,
+  "file": "snap/single_key_press_in_a_laptop_mixkit-2541.wav",
+  "gain": -6,
+  "note": "I/O into the rear cut-out"
+ },
+ {
+  "t": 9.89,
+  "file": "snap/gear_lock_sound_mixkit-2856.wav",
+  "gain": -1,
+  "note": "board seats"
+ },
+ {
+  "t": 10.05,
+  "file": "tap/sw-tap-light.wav",
+  "gain": -8,
+  "note": "settle"
+ },
+ {
+  "t": 9.74,
+  "file": "ui/sw-checkbox-check.wav",
+  "gain": -4,
+  "note": "board label"
+ },
+ {
+  "t": 9.74,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -5.0,
+  "note": "saved +$50 tick"
+ },
+ {
+  "t": 9.77,
+  "file": "counter/sw-type-key.wav",
+  "gain": -5.181818181818182,
+  "note": "saved +$50 tick"
+ },
+ {
+  "t": 9.803,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -5.363636363636363,
+  "note": "saved +$50 tick"
+ },
+ {
+  "t": 9.838,
+  "file": "counter/sw-type-key.wav",
+  "gain": -5.545454545454545,
+  "note": "saved +$50 tick"
+ },
+ {
+  "t": 9.877,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -5.7272727272727275,
+  "note": "saved +$50 tick"
+ },
+ {
+  "t": 9.92,
+  "file": "counter/sw-type-key.wav",
+  "gain": -5.909090909090909,
+  "note": "saved +$50 tick"
+ },
+ {
+  "t": 9.966,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -6.090909090909091,
+  "note": "saved +$50 tick"
+ },
+ {
+  "t": 10.016,
+  "file": "counter/sw-type-key.wav",
+  "gain": -6.2727272727272725,
+  "note": "saved +$50 tick"
+ },
+ {
+  "t": 10.071,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -6.454545454545455,
+  "note": "saved +$50 tick"
+ },
+ {
+  "t": 10.131,
+  "file": "counter/sw-type-key.wav",
+  "gain": -6.636363636363637,
+  "note": "saved +$50 tick"
+ },
+ {
+  "t": 10.196,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -6.818181818181818,
+  "note": "saved +$50 tick"
+ },
+ {
+  "t": 10.267,
+  "file": "counter/sw-type-key.wav",
+  "gain": -7.0,
+  "note": "saved +$50 tick"
+ },
+ {
+  "t": 10.34,
+  "file": "snap/sw-click-crisp-primary.wav",
+  "gain": -4,
+  "note": "saved +$50 stop"
+ },
+ {
+  "t": 11.6,
+  "file": "whoosh/fast_air_sweep_transition_mixkit-168.wav",
+  "gain": -13,
+  "note": "push in to socket"
+ },
+ {
+  "t": 11.5,
+  "file": "snap/camera_shutter_click_mixkit-1133.wav",
+  "gain": -3,
+  "note": "lever out"
+ },
+ {
+  "t": 11.85,
+  "file": "snap/plastic_bubble_click_mixkit-1124.wav",
+  "gain": -4,
+  "note": "load plate up"
+ },
+ {
+  "t": 12.23,
+  "file": "swish/sw-transition-glide.wav",
+  "gain": -10,
+  "note": "CPU drops"
+ },
+ {
+  "t": 12.9,
+  "file": "snap/quick_lock_sound_mixkit-2854.wav",
+  "gain": -1,
+  "note": "CPU seats"
+ },
+ {
+  "t": 13.06,
+  "file": "tap/sw-click-soft-tap.wav",
+  "gain": -9,
+  "note": "settle"
+ },
+ {
+  "t": 13.4,
+  "file": "snap/sw-click-deep.wav",
+  "gain": -2,
+  "note": "load plate down"
+ },
+ {
+  "t": 13.75,
+  "file": "snap/karabiner_click_wikimedia-cc0.wav",
+  "gain": 0,
+  "note": "lever locks"
+ },
+ {
+  "t": 12.9,
+  "file": "ui/sw-select-item.wav",
+  "gain": -4,
+  "note": "cpu label"
+ },
+ {
+  "t": 12.9,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -5.0,
+  "note": "saved +$70 tick"
+ },
+ {
+  "t": 12.93,
+  "file": "counter/sw-type-key.wav",
+  "gain": -5.181818181818182,
+  "note": "saved +$70 tick"
+ },
+ {
+  "t": 12.963,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -5.363636363636363,
+  "note": "saved +$70 tick"
+ },
+ {
+  "t": 12.998,
+  "file": "counter/sw-type-key.wav",
+  "gain": -5.545454545454545,
+  "note": "saved +$70 tick"
+ },
+ {
+  "t": 13.037,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -5.7272727272727275,
+  "note": "saved +$70 tick"
+ },
+ {
+  "t": 13.08,
+  "file": "counter/sw-type-key.wav",
+  "gain": -5.909090909090909,
+  "note": "saved +$70 tick"
+ },
+ {
+  "t": 13.126,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -6.090909090909091,
+  "note": "saved +$70 tick"
+ },
+ {
+  "t": 13.176,
+  "file": "counter/sw-type-key.wav",
+  "gain": -6.2727272727272725,
+  "note": "saved +$70 tick"
+ },
+ {
+  "t": 13.231,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -6.454545454545455,
+  "note": "saved +$70 tick"
+ },
+ {
+  "t": 13.291,
+  "file": "counter/sw-type-key.wav",
+  "gain": -6.636363636363637,
+  "note": "saved +$70 tick"
+ },
+ {
+  "t": 13.356,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -6.818181818181818,
+  "note": "saved +$70 tick"
+ },
+ {
+  "t": 13.427,
+  "file": "counter/sw-type-key.wav",
+  "gain": -7.0,
+  "note": "saved +$70 tick"
+ },
+ {
+  "t": 13.5,
+  "file": "snap/sw-click-crisp-primary.wav",
+  "gain": -4,
+  "note": "saved +$70 stop"
+ },
+ {
+  "t": 15.41,
+  "file": "ui/sw-dropdown-open.wav",
+  "gain": -9,
+  "note": "CTA card"
+ },
+ {
+  "t": 15.76,
+  "file": "whoosh/fast_transitions_swoosh_mixkit-3115.wav",
+  "gain": -15,
+  "note": "pull back"
+ },
+ {
+  "t": 16.61,
+  "file": "snap/sw-click-crisp-primary.wav",
+  "gain": 0,
+  "note": "subscribe pressed"
+ },
+ {
+  "t": 16.71,
+  "file": "ui/sw-toggle-switch-on.wav",
+  "gain": -7,
+  "note": "SUBSCRIBED"
+ },
+ {
+  "t": 17.89,
+  "file": "swish/sw-transition-smooth-whoosh.wav",
+  "gain": -11,
+  "note": "CTA card leaves"
+ },
+ {
+  "t": 17.94,
+  "file": "whoosh/fast_whoosh_transition_mixkit-1490.wav",
+  "gain": -12,
+  "note": "camera wide"
+ },
+ {
+  "t": 18.02,
+  "file": "swish/sw-whoosh-short.wav",
+  "gain": -6,
+  "note": "AIO in"
+ },
+ {
+  "t": 19.14,
+  "file": "snap/shut_and_lock_mixkit-2849.wav",
+  "gain": -2,
+  "note": "pump + radiator seat"
+ },
+ {
+  "t": 19.3,
+  "file": "tap/sw-tap-light.wav",
+  "gain": -8,
+  "note": "settle"
+ },
+ {
+  "t": 19.09,
+  "file": "ui/sw-checkbox-check.wav",
+  "gain": -4,
+  "note": "aio label"
+ },
+ {
+  "t": 19.09,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -5.0,
+  "note": "saved +$60 tick"
+ },
+ {
+  "t": 19.12,
+  "file": "counter/sw-type-key.wav",
+  "gain": -5.181818181818182,
+  "note": "saved +$60 tick"
+ },
+ {
+  "t": 19.153,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -5.363636363636363,
+  "note": "saved +$60 tick"
+ },
+ {
+  "t": 19.188,
+  "file": "counter/sw-type-key.wav",
+  "gain": -5.545454545454545,
+  "note": "saved +$60 tick"
+ },
+ {
+  "t": 19.227,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -5.7272727272727275,
+  "note": "saved +$60 tick"
+ },
+ {
+  "t": 19.27,
+  "file": "counter/sw-type-key.wav",
+  "gain": -5.909090909090909,
+  "note": "saved +$60 tick"
+ },
+ {
+  "t": 19.316,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -6.090909090909091,
+  "note": "saved +$60 tick"
+ },
+ {
+  "t": 19.366,
+  "file": "counter/sw-type-key.wav",
+  "gain": -6.2727272727272725,
+  "note": "saved +$60 tick"
+ },
+ {
+  "t": 19.421,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -6.454545454545455,
+  "note": "saved +$60 tick"
+ },
+ {
+  "t": 19.481,
+  "file": "counter/sw-type-key.wav",
+  "gain": -6.636363636363637,
+  "note": "saved +$60 tick"
+ },
+ {
+  "t": 19.546,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -6.818181818181818,
+  "note": "saved +$60 tick"
+ },
+ {
+  "t": 19.617,
+  "file": "counter/sw-type-key.wav",
+  "gain": -7.0,
+  "note": "saved +$60 tick"
+ },
+ {
+  "t": 19.69,
+  "file": "snap/sw-click-crisp-primary.wav",
+  "gain": -4,
+  "note": "saved +$60 stop"
+ },
+ {
+  "t": 20.13,
+  "file": "whoosh/quick_zoom_impact_mixkit-772.wav",
+  "gain": -13,
+  "note": "push in to DIMMs"
+ },
+ {
+  "t": 20.25,
+  "file": "swish/air_woosh_mixkit-1489.wav",
+  "gain": -10,
+  "note": "stick 1"
+ },
+ {
+  "t": 20.78,
+  "file": "snap/quick_lock_sound_mixkit-2854.wav",
+  "gain": -1,
+  "note": "stick 1 latches"
+ },
+ {
+  "t": 20.85,
+  "file": "swish/fast_small_sweep_transition_mixkit-166.wav",
+  "gain": -11,
+  "note": "stick 2"
+ },
+ {
+  "t": 21.38,
+  "file": "snap/sw-click-deep.wav",
+  "gain": -1,
+  "note": "stick 2 latches"
+ },
+ {
+  "t": 21.33,
+  "file": "ui/sw-select-item.wav",
+  "gain": -4,
+  "note": "ram label"
+ },
+ {
+  "t": 21.48,
+  "file": "tap/sw-nav-back.wav",
+  "gain": -7,
+  "note": "SKIP"
+ },
+ {
+  "t": 22.26,
+  "file": "whoosh/short_transition_sweep_mixkit-175.wav",
+  "gain": -10,
+  "note": "camera round the back"
+ },
+ {
+  "t": 22.73,
+  "file": "swish/quick_swoosh_accent_mixkit-1464.wav",
+  "gain": -6,
+  "note": "PSU slides in"
+ },
+ {
+  "t": 23.63,
+  "file": "snap/shut_and_lock_mixkit-2849.wav",
+  "gain": -1,
+  "note": "PSU locks"
+ },
+ {
+  "t": 23.48,
+  "file": "swish/short_wind_swoosh_mixkit-1461.wav",
+  "gain": -14,
+  "note": "cable routes"
+ },
+ {
+  "t": 23.98,
+  "file": "snap/hard_single_key_press_in_a_laptop_mixkit-2542.wav",
+  "gain": -4,
+  "note": "cable plugs in"
+ },
+ {
+  "t": 23.68,
+  "file": "swish/sw-delete-soft-swipe.wav",
+  "gain": -14,
+  "note": "cable routes"
+ },
+ {
+  "t": 24.18,
+  "file": "snap/hard_single_key_press_in_a_laptop_mixkit-2542.wav",
+  "gain": -4,
+  "note": "cable plugs in"
+ },
+ {
+  "t": 23.58,
+  "file": "ui/sw-checkbox-check.wav",
+  "gain": -4,
+  "note": "psu label"
+ },
+ {
+  "t": 23.58,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -5.0,
+  "note": "saved +$40 tick"
+ },
+ {
+  "t": 23.61,
+  "file": "counter/sw-type-key.wav",
+  "gain": -5.181818181818182,
+  "note": "saved +$40 tick"
+ },
+ {
+  "t": 23.643,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -5.363636363636363,
+  "note": "saved +$40 tick"
+ },
+ {
+  "t": 23.678,
+  "file": "counter/sw-type-key.wav",
+  "gain": -5.545454545454545,
+  "note": "saved +$40 tick"
+ },
+ {
+  "t": 23.717,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -5.7272727272727275,
+  "note": "saved +$40 tick"
+ },
+ {
+  "t": 23.76,
+  "file": "counter/sw-type-key.wav",
+  "gain": -5.909090909090909,
+  "note": "saved +$40 tick"
+ },
+ {
+  "t": 23.806,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -6.090909090909091,
+  "note": "saved +$40 tick"
+ },
+ {
+  "t": 23.856,
+  "file": "counter/sw-type-key.wav",
+  "gain": -6.2727272727272725,
+  "note": "saved +$40 tick"
+ },
+ {
+  "t": 23.911,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -6.454545454545455,
+  "note": "saved +$40 tick"
+ },
+ {
+  "t": 23.971,
+  "file": "counter/sw-type-key.wav",
+  "gain": -6.636363636363637,
+  "note": "saved +$40 tick"
+ },
+ {
+  "t": 24.036,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -6.818181818181818,
+  "note": "saved +$40 tick"
+ },
+ {
+  "t": 24.107,
+  "file": "counter/sw-type-key.wav",
+  "gain": -7.0,
+  "note": "saved +$40 tick"
+ },
+ {
+  "t": 24.18,
+  "file": "snap/sw-click-crisp-primary.wav",
+  "gain": -4,
+  "note": "saved +$40 stop"
+ },
+ {
+  "t": 24.66,
+  "file": "whoosh/swoosh_wind_passing_mixkit-1167.wav",
+  "gain": -10,
+  "note": "camera to front"
+ },
+ {
+  "t": 24.36,
+  "file": "swish/sw-drawer-close.wav",
+  "gain": -13,
+  "note": "riser routes"
+ },
+ {
+  "t": 24.76,
+  "file": "snap/single_key_press_in_a_laptop_mixkit-2541.wav",
+  "gain": -5,
+  "note": "riser plugs in"
+ },
+ {
+  "t": 25.41,
+  "file": "whoosh/technology_transition_slide_mixkit-3120.wav",
+  "gain": -8,
+  "note": "GPU hero glide"
+ },
+ {
+  "t": 26.26,
+  "file": "swish/sw-hover-airy-brush.wav",
+  "gain": -9,
+  "note": "GPU turns in"
+ },
+ {
+  "t": 27.01,
+  "file": "impact/short_bass_hit_mixkit-2299.wav",
+  "gain": -9,
+  "note": "GPU seats (weight)"
+ },
+ {
+  "t": 27.01,
+  "file": "snap/gear_lock_sound_mixkit-2856.wav",
+  "gain": -2,
+  "note": "bracket locks"
+ },
+ {
+  "t": 27.81,
+  "file": "snap/old_camera_shutter_click_mixkit-1137.wav",
+  "gain": -6,
+  "note": "GPU power plugs in"
+ },
+ {
+  "t": 26.82,
+  "file": "ui/sw-pop-bubble.wav",
+  "gain": -9,
+  "note": "payoff card"
+ },
+ {
+  "t": 27.34,
+  "file": "whoosh/vacuum_swoosh_transition_mixkit-1465.wav",
+  "gain": -15,
+  "note": "camera pulls back"
+ },
+ {
+  "t": 26.96,
+  "file": "impact/fast_impact_blow_mixkit-2655.wav",
+  "gain": -7,
+  "note": "$2,199 lands"
+ },
+ {
+  "t": 26.96,
+  "file": "snap/karabiner_click_wikimedia-cc0.wav",
+  "gain": -2,
+  "note": "$2,199 click"
+ },
+ {
+  "t": 27.39,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -9,
+  "note": "sheet row 1"
+ },
+ {
+  "t": 27.46,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -9,
+  "note": "sheet row 2"
+ },
+ {
+  "t": 27.53,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -9,
+  "note": "sheet row 3"
+ },
+ {
+  "t": 27.6,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -9,
+  "note": "sheet row 4"
+ },
+ {
+  "t": 27.67,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -9,
+  "note": "sheet row 5"
+ },
+ {
+  "t": 27.74,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -9,
+  "note": "sheet row 6"
+ },
+ {
+  "t": 27.81,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -9,
+  "note": "sheet row 7"
+ },
+ {
+  "t": 28.9,
+  "file": "ui/sw-mention-pop.wav",
+  "gain": -7,
+  "note": "launch $999"
+ },
+ {
+  "t": 29.25,
+  "file": "payoff/sw-success-subtle-ping.wav",
+  "gain": -12,
+  "note": "footer"
+ },
+ {
+  "t": 28.65,
+  "file": "swish/sw-hover-soft.wav",
+  "gain": -11,
+  "note": "glass back on"
+ },
+ {
+  "t": 29.0,
+  "file": "snap/safe_lock_mixkit-2853.wav",
+  "gain": -5,
+  "note": "glass seats"
+ },
+ {
+  "t": 30.84,
+  "file": "ui/sw-modal-close-fall.wav",
+  "gain": -10,
+  "note": "payoff card leaves"
+ },
+ {
+  "t": 31.04,
+  "file": "ui/sw-message-incoming-pop.wav",
+  "gain": -10,
+  "note": "end card"
+ },
+ {
+  "t": 30.94,
+  "file": "snap/sw-switch-hard-on.wav",
+  "gain": 0,
+  "note": "power on"
+ },
+ {
+  "t": 30.96,
+  "file": "snap/light_switch_tap_click_mixkit-2585.wav",
+  "gain": -9,
+  "note": "RGB snaps on"
+ },
+ {
+  "t": 30.94,
+  "file": "power/engine_slow_spinning_whoosh_mixkit-1721.wav",
+  "gain": -14,
+  "note": "fans spin up"
+ },
+ {
+  "t": 31.19,
+  "file": "swish/sw-message-sent-swish.wav",
+  "gain": -10,
+  "note": "glass lifts off"
+ },
+ {
+  "t": 31.77,
+  "file": "whoosh/air_zoom_vacuum_mixkit-2608.wav",
+  "gain": -9,
+  "note": "burst"
+ },
+ {
+  "t": 32.1,
+  "file": "ui/sw-popover-pop.wav",
+  "gain": -11,
+  "note": "hook card back"
+ }
+]
