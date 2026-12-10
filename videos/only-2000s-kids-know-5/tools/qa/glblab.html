@@ -1,0 +1,19 @@
+<!doctype html><html><head><base href="../../"><style>body{margin:0;background:#000}</style></head><body>
+<canvas id="c" width="640" height="640"></canvas>
+<script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }</script>
+<script type="module">
+// glb lab: one downloaded model alone, auto-framed, for checking against reference photos
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+const R = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true });
+R.toneMapping = THREE.NeutralToneMapping; R.outputColorSpace = THREE.SRGBColorSpace;
+const sc = new THREE.Scene(); sc.background = new THREE.Color(0x30323a); sc.environment = new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(), 0.04).texture;
+const dl = new THREE.DirectionalLight(0xffffff, 1.5); dl.position.set(1, 2, 1.5); sc.add(dl);
+const cam = new THREE.PerspectiveCamera(28, 1, 0.001, 100); let cur = null; const L = new GLTFLoader();
+window.load = async (url) => { if (cur) sc.remove(cur); const g = await L.loadAsync(url); cur = g.scene; sc.add(cur); cur.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(cur), s = bb.getSize(new THREE.Vector3()), c = bb.getCenter(new THREE.Vector3()); cur.position.sub(c); window.__size = [s.x, s.y, s.z]; return window.__size; };
+window.view = (az, el) => { const bb = new THREE.Box3().setFromObject(cur), r = bb.getSize(new THREE.Vector3()).length() / 2, d = r / Math.tan(14 * Math.PI / 180) * 1.05;
+  const a = az * Math.PI / 180, e = el * Math.PI / 180; cam.position.set(d * Math.cos(e) * Math.sin(a), d * Math.sin(e), d * Math.cos(e) * Math.cos(a)); cam.near = d / 100; cam.far = d * 10; cam.updateProjectionMatrix(); cam.lookAt(0, 0, 0); R.render(sc, cam); };
+window.__ready = true;
+</script></body></html>

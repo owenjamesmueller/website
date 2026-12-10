@@ -1,0 +1,17 @@
+# third-party reference photos (harvested for modelling; licences in refs/*/SOURCES.md), not redistributed
+refs/
+# QA renders and scratch
+tools/shots/
+tools/comp/
+.hyperframes/
+renders/
+node_modules/
+# raw downloads and source sound files (Mixkit files must not be redistributed as files)
+/models/
+sfx/lib/
+sfx/ov/
+thumbnail/render.png
+thumbnail/thumbnail_1080x1920.png
+# copies of sfx/*.wav placed at the root for the render zip
+/only-2000s-kids-know-5_sfx.wav
+/only-2000s-kids-know-5_preview.wav

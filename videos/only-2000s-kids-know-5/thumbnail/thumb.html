@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: M; font-weight: 800; src: url("../assets/fonts/manrope-800.woff2") format("woff2"); }
+@font-face { font-family: J; font-weight: 700; src: url("../assets/fonts/jbmono-700.woff2") format("woff2"); }
+html, body { margin: 0; width: 1080px; height: 1920px; background: #0b0c0e; overflow: hidden; }
+/* the film's own CTA moment: all five gadgets lit in the dusty cabinet, pushed in and lowered so the top is clean for text */
+#bg { position: absolute; left: 0; top: 110px; width: 1080px; height: 1920px; background: url(render.png) center/cover; filter: brightness(1.15) contrast(1.06) saturate(1.05); }
+#shade { position: absolute; inset: 0; background: linear-gradient(180deg, #0b0c0e 0%, #0b0c0e 22%, rgba(11,12,14,.75) 30%, rgba(11,12,14,0) 40%); }
+#t { position: absolute; left: 0; right: 0; top: 170px; text-align: center; }
+.a { font: 800 300px/0.88 M; letter-spacing: -.05em; color: #f4f1ec; text-shadow: 0 10px 40px rgba(0,0,0,.55); }
+.b { font: 800 300px/0.88 M; letter-spacing: -.05em; color: #f2c89e; text-shadow: 0 10px 40px rgba(0,0,0,.55); }
+</style></head><body><div id="bg"></div><div id="shade"></div>
+<div id="t"><div class="a">I HAD</div><div class="b">THIS?</div></div>
+</body></html>

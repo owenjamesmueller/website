@@ -1,0 +1,49 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; font-weight: 800; src: url("assets/fonts/manrope-800.woff2") format("woff2"); }
+    @font-face { font-family: "PW Mono"; font-weight: 500; src: url("assets/fonts/jbmono-500.woff2") format("woff2"); }
+    @font-face { font-family: "PW Mono"; font-weight: 700; src: url("assets/fonts/jbmono-700.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #tr-wrap { position: absolute; left: 0; top: 0; width: 1080px; height: 320px; }
+    /* countdown: 5 items, one segment each, the current item's name above; #5 stays "???" until the cloth is off */
+    .tr-seg { position: absolute; top: 236px; width: 156px; height: 6px; border-radius: 3px; background: rgba(241,239,233,.16); overflow: hidden; }
+    .tr-fill { position: absolute; inset: 0; background: #f2c89e; transform-origin: 0 50%; transform: scaleX(0); }
+    .tr-count { opacity: 0; position: absolute; left: 90px; top: 196px; font: 700 24px/1 "PW Mono", monospace; letter-spacing: .14em; color: rgba(241,239,233,.55); }
+    .tr-name { opacity: 0; position: absolute; left: 238px; top: 196px; font: 700 24px/1 "PW Mono", monospace; letter-spacing: .14em; color: #f1efe9; white-space: nowrap; }
+    #tr-handle { position: absolute; top: 194px; right: 140px; font: 500 24px/1 "PW Mono", monospace; color: rgba(241,239,233,.6); letter-spacing: .04em; }
+  </style>
+  <div id="root" data-composition-id="tracker" data-width="1080" data-height="1920">
+    <div id="tr-wrap" class="clip" data-start="0" data-duration="22.43" data-layout-allow-overlap>
+      <div id="tr-steps" style="opacity: 0;">
+        <div class="tr-count" id="tr-c0">01/05</div><div class="tr-count" id="tr-c1">02/05</div><div class="tr-count" id="tr-c2">03/05</div><div class="tr-count" id="tr-c3">04/05</div><div class="tr-count" id="tr-c4">05/05</div>
+        <div class="tr-name" id="tr-n0">IPOD</div><div class="tr-name" id="tr-n1">RAZR</div><div class="tr-name" id="tr-n2">DS LITE</div><div class="tr-name" id="tr-n3">PSP</div>
+        <div class="tr-name" id="tr-n4">???</div><div class="tr-name" id="tr-n5">ZUNE</div>
+        <div class="tr-seg" style="left:90px"><div class="tr-fill" id="tr-f0"></div></div><div class="tr-seg" style="left:262px"><div class="tr-fill" id="tr-f1"></div></div>
+        <div class="tr-seg" style="left:434px"><div class="tr-fill" id="tr-f2"></div></div><div class="tr-seg" style="left:606px"><div class="tr-fill" id="tr-f3"></div></div>
+        <div class="tr-seg" style="left:778px"><div class="tr-fill" id="tr-f4"></div></div>
+      </div>
+      <div id="tr-handle" data-var-text="handle">@technerd</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const B = window.BEATS, tl = gsap.timeline({ paused: true });
+      const T = [B.i1, B.i2, B.i3, B.i4, B.i5];
+      tl.set("#tr-handle", { opacity: 1 }, 0);
+      tl.fromTo("#tr-steps", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, B.i1 - 0.1);
+      T.forEach((t, i) => {
+        tl.fromTo("#tr-n" + i, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, t);
+        tl.fromTo("#tr-c" + i, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t);
+        if (i > 0) { tl.to("#tr-n" + (i - 1), { opacity: 0, y: -10, duration: 0.16, ease: "power2.in" }, t - 0.2); tl.to("#tr-c" + (i - 1), { opacity: 0, duration: 0.15 }, t - 0.05); }
+        const next = i < 4 ? T[i + 1] : B.zune;
+        tl.fromTo("#tr-f" + i, { scaleX: 0 }, { scaleX: 1, duration: Math.max(0.6, (next - t) * 0.7), ease: "power2.inOut" }, t + 0.2);
+      });
+      // the name of #5 only arrives with the word "Zune"
+      tl.to("#tr-n4", { opacity: 0, y: -10, duration: 0.14, ease: "power2.in" }, B.zune - 0.05);
+      tl.fromTo("#tr-n5", { opacity: 0, y: 10, color: "#f2c89e" }, { opacity: 1, y: 0, color: "#f1efe9", duration: 0.5, ease: "power3.out" }, B.zune + 0.08);
+      // gone before the loop so the last frame matches frame 0
+      tl.to("#tr-steps", { opacity: 0, duration: 0.25, ease: "power2.in" }, B.cta - 0.1);
+      window.__timelines = window.__timelines || {}; window.__timelines["tracker"] = tl;
+    })();
+  </script>
+</template>

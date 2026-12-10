@@ -1,0 +1,59 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; font-weight: 700; src: url("assets/fonts/manrope-700.woff2") format("woff2"); }
+    @font-face { font-family: "Manrope"; font-weight: 800; src: url("assets/fonts/manrope-800.woff2") format("woff2"); }
+    @font-face { font-family: "PW Mono"; font-weight: 500; src: url("assets/fonts/jbmono-500.woff2") format("woff2"); }
+    @font-face { font-family: "PW Mono"; font-weight: 700; src: url("assets/fonts/jbmono-700.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .card { position: absolute; box-sizing: border-box; padding: 26px 34px 24px; border-radius: 16px; background: rgba(17,18,20,.74);
+      border: 1px solid rgba(255,255,255,.08); color: #f1efe9; }
+    .sub { margin-top: 14px; font: 500 22px/1.35 "PW Mono", monospace; letter-spacing: .08em; color: rgba(241,239,233,.72); white-space: nowrap; }
+    .sub b { color: #f2c89e; font-weight: 700; }
+    .kick { font: 700 22px/1 "PW Mono", monospace; letter-spacing: .2em; color: #f2c89e; margin-bottom: 14px; }
+  </style>
+  <div id="root" data-composition-id="cards" data-width="1080" data-height="1920">
+    <!-- frame 0 (and the loop's last frames): the question, over the dusty cabinet with #5 under the cloth -->
+    <div id="c-hook" class="card clip" data-start="0" data-duration="22.43" style="left: 80px; top: 262px; width: 850px; padding: 28px 38px 26px;">
+      <div class="kick">5 GADGETS · 2004–2006</div>
+      <div style="font: 800 80px/1.02 'Manrope', sans-serif; letter-spacing: -.03em; white-space: nowrap;">Only 2000s kids</div>
+      <div style="font: 800 80px/1.02 'Manrope', sans-serif; letter-spacing: -.03em; white-space: nowrap;">know <span style="color: #f2c89e;">#5.</span></div>
+      <div class="sub"><b>#5</b> IS UNDER THE CLOTH</div>
+    </div>
+    <!-- CTA after the payoff: talk to the viewer, press subscribe, Part 2 is theirs -->
+    <div id="c-cta" class="card clip" data-start="0" data-duration="22.43" style="opacity: 0; left: 80px; top: 262px; width: 850px;">
+      <div class="kick">YOUR TURN</div>
+      <div style="font: 800 62px/1.05 'Manrope', sans-serif; letter-spacing: -.02em; white-space: nowrap;">Which one did <span style="color: #f2c89e;">YOU</span> have?</div>
+      <div style="display: flex; align-items: center; gap: 18px; margin-top: 20px;">
+        <div id="c-subbtn" style="position: relative; width: 270px; height: 56px; border-radius: 28px; background: #f2c89e; transform-origin: 50% 50%;">
+          <span id="c-sub-a" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 800 25px/1 'Manrope', sans-serif; letter-spacing: .06em; color: #141416;">SUBSCRIBE</span>
+          <span id="c-sub-b" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 800 25px/1 'Manrope', sans-serif; letter-spacing: .06em; color: #f1efe9; opacity: 0;">SUBSCRIBED</span>
+          <div id="c-tap" style="position: absolute; left: 175px; top: 8px; width: 40px; height: 40px; border-radius: 50%; border: 3px solid rgba(241,239,233,.9); opacity: 0;"></div>
+        </div>
+        <div class="sub" style="margin-top: 0; font-size: 20px;">PART 2 = <b>YOUR</b> PICK</div>
+      </div>
+      <div id="c-end" class="sub" style="opacity: 0; font-size: 21px;">PART 2 = <b>YOUR</b> GADGET · COMMENT IT + <b>SUBSCRIBE</b></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const B = window.BEATS, tl = gsap.timeline({ paused: true });
+      const cardIn = (id, t) => tl.fromTo(id, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, t);
+      const cardOut = (id, t) => tl.to(id, { opacity: 0, y: -10, duration: 0.2, ease: "power2.in" }, t);
+      // frame 0: the question is already on screen; it leaves as #1 comes out, and returns for the loop's last frames
+      tl.set("#c-hook", { opacity: 1 }, 0);
+      cardOut("#c-hook", B.i1 - 0.15);
+      tl.fromTo("#c-hook", { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, B.DUR - 0.34);
+      // CTA as the voice asks; the button gets pressed: tap ring, squash, flips to SUBSCRIBED; then the Part 2 line
+      cardIn("#c-cta", B.cta - 0.05);
+      const P0 = B.cta + 0.85;
+      tl.fromTo("#c-tap", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out", immediateRender: false }, P0 - 0.1);
+      tl.to("#c-tap", { opacity: 0, scale: 1.8, duration: 0.3, ease: "power2.out" }, P0 + 0.04);
+      tl.to("#c-subbtn", { scale: 0.93, duration: 0.07, ease: "power2.in" }, P0);
+      tl.to("#c-subbtn", { scale: 1, backgroundColor: "#3a3b40", duration: 0.22, ease: "back.out(2.5)" }, P0 + 0.07);
+      tl.to("#c-sub-a", { opacity: 0, duration: 0.1 }, P0 + 0.06); tl.to("#c-sub-b", { opacity: 1, duration: 0.14 }, P0 + 0.1);
+      tl.fromTo("#c-end", { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, P0 + 0.35);
+      cardOut("#c-cta", B.DUR - 0.56);
+      window.__timelines = window.__timelines || {}; window.__timelines["cards"] = tl;
+    })();
+  </script>
+</template>

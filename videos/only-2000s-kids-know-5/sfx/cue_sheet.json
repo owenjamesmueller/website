@@ -1,0 +1,356 @@
+[
+ {
+  "t": 0.05,
+  "file": "snap/single_key_press_in_a_laptop_mixkit-2541.wav",
+  "gain": -16,
+  "note": "hook card"
+ },
+ {
+  "t": 3.05,
+  "file": "snap/light_switch_tap_click_mixkit-2585.wav",
+  "gain": -7,
+  "note": "ipod: its cubby light clicks on"
+ },
+ {
+  "t": 3.25,
+  "file": "snap/single_key_press_in_a_laptop_mixkit-2541.wav",
+  "gain": -15,
+  "note": "tracker 01/05"
+ },
+ {
+  "t": 3.6,
+  "file": "swish/short_wind_swoosh_mixkit-1461.wav",
+  "gain": -15,
+  "note": "ipod slides out of the cubby"
+ },
+ {
+  "t": 3.85,
+  "file": "impact/wood_hard_hit_thump_mixkit-2182.wav",
+  "gain": -20,
+  "note": "ipod stops in its hero spot"
+ },
+ {
+  "t": 4.25,
+  "file": "snap/hard_single_key_press_in_a_laptop_mixkit-2542.wav",
+  "gain": -15,
+  "note": "ipod year plate"
+ },
+ {
+  "t": 4.95,
+  "file": "swish/fast_small_sweep_transition_mixkit-166.wav",
+  "gain": -19,
+  "note": "ipod turns"
+ },
+ {
+  "t": 6.57,
+  "file": "impact/wood_hard_hit_thump_mixkit-2182.wav",
+  "gain": -17,
+  "note": "ipod back on its easel"
+ },
+ {
+  "t": 6.45,
+  "file": "snap/light_switch_tap_click_mixkit-2585.wav",
+  "gain": -7,
+  "note": "razr: its cubby light clicks on"
+ },
+ {
+  "t": 6.65,
+  "file": "snap/single_key_press_in_a_laptop_mixkit-2541.wav",
+  "gain": -15,
+  "note": "tracker 02/05"
+ },
+ {
+  "t": 7.0,
+  "file": "swish/quick_swoosh_accent_mixkit-1464.wav",
+  "gain": -15,
+  "note": "razr slides out of the cubby"
+ },
+ {
+  "t": 7.25,
+  "file": "impact/wood_hard_hit_thump_mixkit-2182.wav",
+  "gain": -20,
+  "note": "razr stops in its hero spot"
+ },
+ {
+  "t": 7.65,
+  "file": "snap/hard_single_key_press_in_a_laptop_mixkit-2542.wav",
+  "gain": -15,
+  "note": "razr year plate"
+ },
+ {
+  "t": 8.35,
+  "file": "swish/air_woosh_mixkit-1489.wav",
+  "gain": -19,
+  "note": "razr turns"
+ },
+ {
+  "t": 9.97,
+  "file": "impact/wood_hard_hit_thump_mixkit-2182.wav",
+  "gain": -17,
+  "note": "razr back on its easel"
+ },
+ {
+  "t": 9.85,
+  "file": "snap/light_switch_tap_click_mixkit-2585.wav",
+  "gain": -7,
+  "note": "ds: its cubby light clicks on"
+ },
+ {
+  "t": 10.05,
+  "file": "snap/single_key_press_in_a_laptop_mixkit-2541.wav",
+  "gain": -15,
+  "note": "tracker 03/05"
+ },
+ {
+  "t": 10.4,
+  "file": "swish/fast_small_sweep_transition_mixkit-166.wav",
+  "gain": -15,
+  "note": "ds slides out of the cubby"
+ },
+ {
+  "t": 10.65,
+  "file": "impact/wood_hard_hit_thump_mixkit-2182.wav",
+  "gain": -20,
+  "note": "ds stops in its hero spot"
+ },
+ {
+  "t": 11.05,
+  "file": "snap/hard_single_key_press_in_a_laptop_mixkit-2542.wav",
+  "gain": -15,
+  "note": "ds year plate"
+ },
+ {
+  "t": 11.75,
+  "file": "swish/short_wind_swoosh_mixkit-1461.wav",
+  "gain": -19,
+  "note": "ds turns"
+ },
+ {
+  "t": 13.37,
+  "file": "impact/wood_hard_hit_thump_mixkit-2182.wav",
+  "gain": -17,
+  "note": "ds back on its easel"
+ },
+ {
+  "t": 13.25,
+  "file": "snap/light_switch_tap_click_mixkit-2585.wav",
+  "gain": -7,
+  "note": "psp: its cubby light clicks on"
+ },
+ {
+  "t": 13.45,
+  "file": "snap/single_key_press_in_a_laptop_mixkit-2541.wav",
+  "gain": -15,
+  "note": "tracker 04/05"
+ },
+ {
+  "t": 13.8,
+  "file": "swish/air_woosh_mixkit-1489.wav",
+  "gain": -15,
+  "note": "psp slides out of the cubby"
+ },
+ {
+  "t": 14.05,
+  "file": "impact/wood_hard_hit_thump_mixkit-2182.wav",
+  "gain": -20,
+  "note": "psp stops in its hero spot"
+ },
+ {
+  "t": 14.45,
+  "file": "snap/hard_single_key_press_in_a_laptop_mixkit-2542.wav",
+  "gain": -15,
+  "note": "psp year plate"
+ },
+ {
+  "t": 15.15,
+  "file": "swish/quick_swoosh_accent_mixkit-1464.wav",
+  "gain": -19,
+  "note": "psp turns"
+ },
+ {
+  "t": 16.77,
+  "file": "impact/wood_hard_hit_thump_mixkit-2182.wav",
+  "gain": -17,
+  "note": "psp back on its easel"
+ },
+ {
+  "t": 4.15,
+  "file": "wheel/ov-256457-mouse_scrolling_slow.wav",
+  "gain": -4,
+  "note": "iPod: click wheel scroll (recorded scroll-wheel clicks)"
+ },
+ {
+  "t": 5.25,
+  "file": "wheel/ov-96149-singlewind1_wav.wav",
+  "gain": -9,
+  "note": "iPod: wheel tick 1"
+ },
+ {
+  "t": 5.34,
+  "file": "wheel/ov-96150-singlewind2_wav.wav",
+  "gain": -9,
+  "note": "iPod: wheel tick 2"
+ },
+ {
+  "t": 5.43,
+  "file": "wheel/ov-96151-singlewind3_wav.wav",
+  "gain": -9,
+  "note": "iPod: wheel tick 3"
+ },
+ {
+  "t": 5.52,
+  "file": "wheel/ov-96149-singlewind1_wav.wav",
+  "gain": -9,
+  "note": "iPod: wheel tick 4"
+ },
+ {
+  "t": 7.39,
+  "file": "snap/old_camera_shutter_click_mixkit-1137.wav",
+  "gain": -2,
+  "note": "Razr flips open"
+ },
+ {
+  "t": 7.41,
+  "file": "snap/quick_lock_sound_mixkit-2854.wav",
+  "gain": -8,
+  "note": "Razr hinge detent"
+ },
+ {
+  "t": 9.25,
+  "file": "snap/shut_and_lock_mixkit-2849.wav",
+  "gain": -2,
+  "note": "Razr snaps shut"
+ },
+ {
+  "t": 10.55,
+  "file": "snap/karabiner_click_wikimedia-cc0.wav",
+  "gain": -4,
+  "note": "DS Lite: hinge click"
+ },
+ {
+  "t": 10.67,
+  "file": "snap/plastic_bubble_click_mixkit-1124.wav",
+  "gain": -7,
+  "note": "DS Lite: power slider, screens flicker on"
+ },
+ {
+  "t": 13.9,
+  "file": "snap/light_switch_tap_click_mixkit-2585.wav",
+  "gain": -3,
+  "note": "PSP: power switch, screen flickers on"
+ },
+ {
+  "t": 14.65,
+  "file": "snap/hard_single_key_press_in_a_laptop_mixkit-2542.wav",
+  "gain": -9,
+  "note": "PSP: a button press"
+ },
+ {
+  "t": 16.65,
+  "file": "snap/light_switch_tap_click_mixkit-2585.wav",
+  "gain": -6,
+  "note": "zune: cubby light on under the cloth"
+ },
+ {
+  "t": 16.85,
+  "file": "snap/single_key_press_in_a_laptop_mixkit-2541.wav",
+  "gain": -15,
+  "note": "tracker 05/05 (???)"
+ },
+ {
+  "t": 17.42,
+  "file": "whoosh/swoosh_wind_passing_mixkit-1167.wav",
+  "gain": -5,
+  "note": "cloth slides off and falls"
+ },
+ {
+  "t": 17.97,
+  "file": "impact/short_bass_hit_mixkit-2299.wav",
+  "gain": -18,
+  "note": "cloth lands on the bench"
+ },
+ {
+  "t": 17.85,
+  "file": "snap/plastic_bubble_click_mixkit-1124.wav",
+  "gain": -9,
+  "note": "Zune screen on"
+ },
+ {
+  "t": 18.35,
+  "file": "swish/quick_swoosh_accent_mixkit-1464.wav",
+  "gain": -13,
+  "note": "Zune slides out"
+ },
+ {
+  "t": 18.6,
+  "file": "power/engine_slow_spinning_whoosh_mixkit-1721.wav",
+  "gain": -14,
+  "note": "\"the Zune\": warm glow swells"
+ },
+ {
+  "t": 18.6,
+  "file": "snap/gear_lock_sound_mixkit-2856.wav",
+  "gain": -6,
+  "note": "\"the Zune\": name locks in"
+ },
+ {
+  "t": 18.85,
+  "file": "snap/hard_single_key_press_in_a_laptop_mixkit-2542.wav",
+  "gain": -15,
+  "note": "Zune year plate"
+ },
+ {
+  "t": 20.2,
+  "file": "snap/light_switch_tap_click_mixkit-2585.wav",
+  "gain": -9,
+  "note": "all five lit (ipod)"
+ },
+ {
+  "t": 20.26,
+  "file": "snap/light_switch_tap_click_mixkit-2585.wav",
+  "gain": -9,
+  "note": "all five lit (razr)"
+ },
+ {
+  "t": 20.32,
+  "file": "snap/light_switch_tap_click_mixkit-2585.wav",
+  "gain": -9,
+  "note": "all five lit (ds)"
+ },
+ {
+  "t": 20.38,
+  "file": "snap/light_switch_tap_click_mixkit-2585.wav",
+  "gain": -9,
+  "note": "all five lit (psp)"
+ },
+ {
+  "t": 20.44,
+  "file": "snap/light_switch_tap_click_mixkit-2585.wav",
+  "gain": -9,
+  "note": "all five lit (zune)"
+ },
+ {
+  "t": 21.05,
+  "file": "snap/camera_shutter_click_mixkit-1133.wav",
+  "gain": -3,
+  "note": "subscribe button pressed"
+ },
+ {
+  "t": 21.15,
+  "file": "snap/single_key_press_in_a_laptop_mixkit-2541.wav",
+  "gain": -12,
+  "note": "flips to SUBSCRIBED"
+ },
+ {
+  "t": 21.98,
+  "file": "swish/air_woosh_mixkit-1489.wav",
+  "gain": -15,
+  "note": "cloth slides back on (loop)"
+ },
+ {
+  "t": 22.1,
+  "file": "snap/single_key_press_in_a_laptop_mixkit-2541.wav",
+  "gain": -16,
+  "note": "hook card back (loop)"
+ }
+]
