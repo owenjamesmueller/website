@@ -1,0 +1,524 @@
+[
+ {
+  "t": 0.14,
+  "file": "swish/sw-whoosh-short.wav",
+  "gain": -15,
+  "note": "tags falling (frame 0)"
+ },
+ {
+  "t": 0.2,
+  "file": "snap/hard_single_key_press_in_a_laptop_mixkit-2542.wav",
+  "gain": -2,
+  "note": "price tags slam onto the mat"
+ },
+ {
+  "t": 0.205,
+  "file": "impact/wood_hard_hit_thump_mixkit-2182.wav",
+  "gain": -11,
+  "note": "slam weight"
+ },
+ {
+  "t": 0.215,
+  "file": "tap/sw-click-soft-tap.wav",
+  "gain": -9,
+  "note": "second tag"
+ },
+ {
+  "t": 2.04,
+  "file": "swish/sw-swipe.wav",
+  "gain": -12,
+  "note": "hook card slides out"
+ },
+ {
+  "t": 2.16,
+  "file": "ui/sw-dropdown-open.wav",
+  "gain": -7,
+  "note": "scoreboard: names + years"
+ },
+ {
+  "t": 3.94,
+  "file": "ui/sw-popover-pop.wav",
+  "gain": -7,
+  "note": "score 0-0"
+ },
+ {
+  "t": 5.42,
+  "file": "ui/sw-tab-switch.wav",
+  "gain": -9,
+  "note": "tracker: round 1/3 speed"
+ },
+ {
+  "t": 5.7,
+  "file": "swish/sw-hover-soft.wav",
+  "gain": -12,
+  "note": "both phones lift off the stands"
+ },
+ {
+  "t": 5.97,
+  "file": "tap/sw-tap-light.wav",
+  "gain": -5,
+  "note": "tap the app (13 Pro Max)"
+ },
+ {
+  "t": 5.985,
+  "file": "tap/sw-tap-light.wav",
+  "gain": -6,
+  "note": "tap the app (17e)"
+ },
+ {
+  "t": 7.08,
+  "file": "ui/sw-checkbox-check.wav",
+  "gain": -5,
+  "note": "17e: app loaded, 1ST"
+ },
+ {
+  "t": 7.13,
+  "file": "tap/sw-click-soft-tap.wav",
+  "gain": -10,
+  "note": "17e hops"
+ },
+ {
+  "t": 7.668,
+  "file": "ui/sw-select-item.wav",
+  "gain": -9,
+  "note": "13 Pro Max: app loaded, 2ND"
+ },
+ {
+  "t": 7.93,
+  "file": "ui/sw-message-incoming-pop.wav",
+  "gain": -8,
+  "note": "card: ~50% faster"
+ },
+ {
+  "t": 8.43,
+  "file": "snap/sw-click-crisp-primary.wav",
+  "gain": -3,
+  "note": "score 0-1"
+ },
+ {
+  "t": 8.48,
+  "file": "payoff/sw-success-subtle-ping.wav",
+  "gain": -13,
+  "note": "score ping"
+ },
+ {
+  "t": 9.56,
+  "file": "snap/shut_and_lock_mixkit-2849.wav",
+  "gain": -5,
+  "note": "phones settle back on the stands"
+ },
+ {
+  "t": 10.01,
+  "file": "swish/sw-swipe.wav",
+  "gain": -13,
+  "note": "card out"
+ },
+ {
+  "t": 10.26,
+  "file": "ui/sw-tab-switch.wav",
+  "gain": -9,
+  "note": "tracker: round 2/3 zoom"
+ },
+ {
+  "t": 10.86,
+  "file": "swish/sw-transition-glide.wav",
+  "gain": -11,
+  "note": "both phones lift and turn to the backs"
+ },
+ {
+  "t": 11.31,
+  "file": "ui/sw-select-item.wav",
+  "gain": -6,
+  "note": "label: 17e one camera"
+ },
+ {
+  "t": 11.97,
+  "file": "ui/sw-message-incoming-pop.wav",
+  "gain": -9,
+  "note": "card: zoom 3x"
+ },
+ {
+  "t": 12.17,
+  "file": "swish/sw-whoosh-short.wav",
+  "gain": -10,
+  "note": "13 Pro Max comes up to the lens"
+ },
+ {
+  "t": 12.37,
+  "file": "ui/sw-checkbox-check.wav",
+  "gain": -6,
+  "note": "label: 77 mm telephoto"
+ },
+ {
+  "t": 12.57,
+  "file": "snap/camera_shutter_click_mixkit-1133.wav",
+  "gain": -6,
+  "note": "shutter"
+ },
+ {
+  "t": 13.62,
+  "file": "swish/fast_small_sweep_transition_mixkit-166.wav",
+  "gain": -12,
+  "note": "back into line"
+ },
+ {
+  "t": 13.885,
+  "file": "swish/sw-message-sent-swish.wav",
+  "gain": -11,
+  "note": "turn back to the screens (3x shots)"
+ },
+ {
+  "t": 14.35,
+  "file": "snap/sw-click-crisp-primary.wav",
+  "gain": -3,
+  "note": "score 1-1"
+ },
+ {
+  "t": 14.4,
+  "file": "payoff/sw-success-subtle-ping.wav",
+  "gain": -13,
+  "note": "score ping"
+ },
+ {
+  "t": 14.83,
+  "file": "snap/quick_lock_sound_mixkit-2854.wav",
+  "gain": -5,
+  "note": "phones seat on the stands"
+ },
+ {
+  "t": 15.45,
+  "file": "swish/quick_swoosh_accent_mixkit-1464.wav",
+  "gain": -13,
+  "note": "card out"
+ },
+ {
+  "t": 15.7,
+  "file": "ui/sw-tab-switch.wav",
+  "gain": -9,
+  "note": "tracker: round 3/3 battery, decider"
+ },
+ {
+  "t": 15.72,
+  "file": "impact/short_bass_hit_mixkit-2299.wav",
+  "gain": -15,
+  "note": "decider weight"
+ },
+ {
+  "t": 17.48,
+  "file": "ui/sw-message-incoming-pop.wav",
+  "gain": -8,
+  "note": "card: battery, Apple rated"
+ },
+ {
+  "t": 17.43,
+  "file": "counter/sw-type-key.wav",
+  "gain": -9.0,
+  "note": "battery bars fill tick 1/16"
+ },
+ {
+  "t": 17.46,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -9.133333333333333,
+  "note": "battery bars fill tick 2/16"
+ },
+ {
+  "t": 17.493,
+  "file": "counter/sw-type-key.wav",
+  "gain": -9.266666666666667,
+  "note": "battery bars fill tick 3/16"
+ },
+ {
+  "t": 17.528,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -9.4,
+  "note": "battery bars fill tick 4/16"
+ },
+ {
+  "t": 17.567,
+  "file": "counter/sw-type-key.wav",
+  "gain": -9.533333333333333,
+  "note": "battery bars fill tick 5/16"
+ },
+ {
+  "t": 17.61,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -9.666666666666666,
+  "note": "battery bars fill tick 6/16"
+ },
+ {
+  "t": 17.656,
+  "file": "counter/sw-type-key.wav",
+  "gain": -9.8,
+  "note": "battery bars fill tick 7/16"
+ },
+ {
+  "t": 17.706,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -9.933333333333334,
+  "note": "battery bars fill tick 8/16"
+ },
+ {
+  "t": 17.761,
+  "file": "counter/sw-type-key.wav",
+  "gain": -10.066666666666666,
+  "note": "battery bars fill tick 9/16"
+ },
+ {
+  "t": 17.821,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -10.2,
+  "note": "battery bars fill tick 10/16"
+ },
+ {
+  "t": 17.886,
+  "file": "counter/sw-type-key.wav",
+  "gain": -10.333333333333334,
+  "note": "battery bars fill tick 11/16"
+ },
+ {
+  "t": 17.957,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -10.466666666666667,
+  "note": "battery bars fill tick 12/16"
+ },
+ {
+  "t": 18.034,
+  "file": "counter/sw-type-key.wav",
+  "gain": -10.6,
+  "note": "battery bars fill tick 13/16"
+ },
+ {
+  "t": 18.119,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -10.733333333333334,
+  "note": "battery bars fill tick 14/16"
+ },
+ {
+  "t": 18.211,
+  "file": "counter/sw-type-key.wav",
+  "gain": -10.866666666666667,
+  "note": "battery bars fill tick 15/16"
+ },
+ {
+  "t": 18.311,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -11.0,
+  "note": "battery bars fill tick 16/16"
+ },
+ {
+  "t": 18.38,
+  "file": "snap/sw-click-deep.wav",
+  "gain": -7,
+  "note": "bars stop: 28 H vs 26 H"
+ },
+ {
+  "t": 18.81,
+  "file": "tap/sw-tap-light.wav",
+  "gain": -8,
+  "note": "13 Pro Max hops: old one wins (new)"
+ },
+ {
+  "t": 20.52,
+  "file": "counter/sw-type-key.wav",
+  "gain": -10.0,
+  "note": "13 Pro Max drains to 80% health tick 1/17"
+ },
+ {
+  "t": 20.57,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -10.125,
+  "note": "13 Pro Max drains to 80% health tick 2/17"
+ },
+ {
+  "t": 20.623,
+  "file": "counter/sw-type-key.wav",
+  "gain": -10.25,
+  "note": "13 Pro Max drains to 80% health tick 3/17"
+ },
+ {
+  "t": 20.678,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -10.375,
+  "note": "13 Pro Max drains to 80% health tick 4/17"
+ },
+ {
+  "t": 20.736,
+  "file": "counter/sw-type-key.wav",
+  "gain": -10.5,
+  "note": "13 Pro Max drains to 80% health tick 5/17"
+ },
+ {
+  "t": 20.796,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -10.625,
+  "note": "13 Pro Max drains to 80% health tick 6/17"
+ },
+ {
+  "t": 20.86,
+  "file": "counter/sw-type-key.wav",
+  "gain": -10.75,
+  "note": "13 Pro Max drains to 80% health tick 7/17"
+ },
+ {
+  "t": 20.927,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -10.875,
+  "note": "13 Pro Max drains to 80% health tick 8/17"
+ },
+ {
+  "t": 20.997,
+  "file": "counter/sw-type-key.wav",
+  "gain": -11.0,
+  "note": "13 Pro Max drains to 80% health tick 9/17"
+ },
+ {
+  "t": 21.071,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -11.125,
+  "note": "13 Pro Max drains to 80% health tick 10/17"
+ },
+ {
+  "t": 21.149,
+  "file": "counter/sw-type-key.wav",
+  "gain": -11.25,
+  "note": "13 Pro Max drains to 80% health tick 11/17"
+ },
+ {
+  "t": 21.23,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -11.375,
+  "note": "13 Pro Max drains to 80% health tick 12/17"
+ },
+ {
+  "t": 21.316,
+  "file": "counter/sw-type-key.wav",
+  "gain": -11.5,
+  "note": "13 Pro Max drains to 80% health tick 13/17"
+ },
+ {
+  "t": 21.406,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -11.625,
+  "note": "13 Pro Max drains to 80% health tick 14/17"
+ },
+ {
+  "t": 21.5,
+  "file": "counter/sw-type-key.wav",
+  "gain": -11.75,
+  "note": "13 Pro Max drains to 80% health tick 15/17"
+ },
+ {
+  "t": 21.599,
+  "file": "counter/sw-tap-ui-tick.wav",
+  "gain": -11.875,
+  "note": "13 Pro Max drains to 80% health tick 16/17"
+ },
+ {
+  "t": 21.703,
+  "file": "counter/sw-type-key.wav",
+  "gain": -12.0,
+  "note": "13 Pro Max drains to 80% health tick 17/17"
+ },
+ {
+  "t": 21.61,
+  "file": "ui/sw-select-item.wav",
+  "gain": -7,
+  "note": "row: used, ~22 H est."
+ },
+ {
+  "t": 21.88,
+  "file": "snap/sw-click-deep.wav",
+  "gain": -6,
+  "note": "drain stops"
+ },
+ {
+  "t": 23.33,
+  "file": "swish/sw-transition-smooth-whoosh.wav",
+  "gain": -13,
+  "note": "card out"
+ },
+ {
+  "t": 23.73,
+  "file": "swish/sw-hover-soft.wav",
+  "gain": -10,
+  "note": "17e lifts"
+ },
+ {
+  "t": 23.78,
+  "file": "snap/sw-switch-hard-off.wav",
+  "gain": -7,
+  "note": "13 Pro Max dims"
+ },
+ {
+  "t": 23.83,
+  "file": "snap/sw-switch-hard-on.wav",
+  "gain": -3,
+  "note": "score 1-2, winner card"
+ },
+ {
+  "t": 23.85,
+  "file": "payoff/sw-coin-collect.wav",
+  "gain": -8,
+  "note": "payoff"
+ },
+ {
+  "t": 24.53,
+  "file": "whoosh/technology_transition_slide_mixkit-3120.wav",
+  "gain": -12,
+  "note": "17e spins"
+ },
+ {
+  "t": 25.93,
+  "file": "swish/sw-delete-soft-swipe.wav",
+  "gain": -13,
+  "note": "winner card out"
+ },
+ {
+  "t": 26.08,
+  "file": "ui/sw-message-incoming-pop.wav",
+  "gain": -8,
+  "note": "CTA card: old or new?"
+ },
+ {
+  "t": 26.99,
+  "file": "snap/sw-click-crisp-primary.wav",
+  "gain": -3,
+  "note": "subscribe button pressed"
+ },
+ {
+  "t": 27.07,
+  "file": "ui/sw-toggle-switch-on.wav",
+  "gain": -8,
+  "note": "flips to SUBSCRIBED"
+ },
+ {
+  "t": 26.74,
+  "file": "ui/sw-nav-forward.wav",
+  "gain": -11,
+  "note": "end card: part 2 = your matchup"
+ },
+ {
+  "t": 27.38,
+  "file": "snap/shut_and_lock_mixkit-2849.wav",
+  "gain": -6,
+  "note": "17e back on its stand"
+ },
+ {
+  "t": 27.19,
+  "file": "snap/light_switch_tap_click_mixkit-2585.wav",
+  "gain": -10,
+  "note": "13 Pro Max screen back on"
+ },
+ {
+  "t": 28.01,
+  "file": "ui/sw-pop-bubble.wav",
+  "gain": -12,
+  "note": "hook card back (loop)"
+ },
+ {
+  "t": 28.22,
+  "file": "swish/sw-delete-soft-swipe.wav",
+  "gain": -15,
+  "note": "tags lift (loop into the slam)"
+ }
+]

@@ -1,0 +1,13 @@
+{
+ "_how": "Word indices count spoken words in docs/words.json (already spliced; trim 0). beats: name -> index of the first word of that beat. groups: [display tokens, word index per token, key-word position, index of the group's last spoken word].",
+ "trim": 0.0, "tempo": 1.0, "tail": 0.5,
+ "beats": {"age": 4, "ask": 9, "r1": 13, "r1res": 16, "r1num": 19, "r2": 22, "r2res": 25, "r2score": 29, "r3": 31, "bat": 35, "newwins": 36, "twist": 41, "health": 43, "payoff": 46, "cta": 51, "ctaOld": 54},
+ "groups": [
+  [["Both","cost","$599."],[0,1,2],2,3], [["One","is","5","years","old."],[4,5,6,7,8],2,8], [["Which","would","you","buy?"],[9,10,11,12],3,12],
+  [["Round","1:","speed."],[13,14,15],2,15], [["The","new","chip,"],[16,17,18],2,18], [["50%","faster."],[19,21],0,21],
+  [["Round","2:","zoom."],[22,23,24],2,24], [["A","real","3×","lens."],[25,26,27,28],2,28], [["One","all."],[29,30],1,30],
+  [["Round","3","decides","it."],[31,32,33,34],2,34], [["Battery."],[35],0,35], [["New,","the","old","one","wins."],[36,37,38,39,40],4,40],
+  [["But","used?"],[41,42],1,42], [["80%","health."],[43,45],0,45], [["17e,","2","to","1."],[46,48,49,50],0,50],
+  [["Would","you","buy"],[51,52,53],2,53], [["old,","or","new?"],[54,55,56],2,56]
+ ]
+}

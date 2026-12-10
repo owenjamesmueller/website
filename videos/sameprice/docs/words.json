@@ -1,0 +1,344 @@
+[
+{
+"text": "Both",
+"type": "word",
+"start": 0.08,
+"end": 0.32
+},
+{
+"text": "cost",
+"type": "word",
+"start": 0.4,
+"end": 0.64
+},
+{
+"text": "five",
+"type": "word",
+"start": 0.8,
+"end": 0.96
+},
+{
+"text": "ninety-nine.",
+"type": "word",
+"start": 1.12,
+"end": 1.92
+},
+{
+"text": "One",
+"type": "word",
+"start": 2.16,
+"end": 2.4
+},
+{
+"text": "is",
+"type": "word",
+"start": 2.56,
+"end": 2.64
+},
+{
+"text": "five",
+"type": "word",
+"start": 2.72,
+"end": 2.88
+},
+{
+"text": "years",
+"type": "word",
+"start": 2.96,
+"end": 3.12
+},
+{
+"text": "old.",
+"type": "word",
+"start": 3.2,
+"end": 3.68
+},
+{
+"text": "Which",
+"type": "word",
+"start": 3.84,
+"end": 3.92
+},
+{
+"text": "would",
+"type": "word",
+"start": 4.0,
+"end": 4.08
+},
+{
+"text": "you",
+"type": "word",
+"start": 4.16,
+"end": 4.24
+},
+{
+"text": "buy?",
+"type": "word",
+"start": 4.32,
+"end": 4.84
+},
+{
+"text": "Round",
+"type": "word",
+"start": 5.42,
+"end": 5.66
+},
+{
+"text": "one,",
+"type": "word",
+"start": 5.74,
+"end": 6.14
+},
+{
+"text": "speed.",
+"type": "word",
+"start": 6.3,
+"end": 6.94
+},
+{
+"text": "The",
+"type": "word",
+"start": 7.1,
+"end": 7.14
+},
+{
+"text": "new",
+"type": "word",
+"start": 7.18,
+"end": 7.34
+},
+{
+"text": "chip,",
+"type": "word",
+"start": 7.42,
+"end": 7.82
+},
+{
+"text": "fifty",
+"type": "word",
+"start": 7.98,
+"end": 8.22
+},
+{
+"text": "percent",
+"type": "word",
+"start": 8.3,
+"end": 8.62
+},
+{
+"text": "faster.",
+"type": "word",
+"start": 8.7,
+"end": 9.42
+},
+{
+"text": "Round",
+"type": "word",
+"start": 10.26,
+"end": 10.5
+},
+{
+"text": "two,",
+"type": "word",
+"start": 10.66,
+"end": 11.1
+},
+{
+"text": "zoom.",
+"type": "word",
+"start": 11.3,
+"end": 11.86
+},
+{
+"text": "A",
+"type": "word",
+"start": 12.02,
+"end": 12.1
+},
+{
+"text": "real",
+"type": "word",
+"start": 12.26,
+"end": 12.58
+},
+{
+"text": "three-x",
+"type": "word",
+"start": 12.74,
+"end": 13.22
+},
+{
+"text": "lens.",
+"type": "word",
+"start": 13.3,
+"end": 13.9
+},
+{
+"text": "One",
+"type": "word",
+"start": 14.4,
+"end": 14.48
+},
+{
+"text": "all.",
+"type": "word",
+"start": 14.56,
+"end": 15.0
+},
+{
+"text": "Round",
+"type": "word",
+"start": 15.7,
+"end": 15.94
+},
+{
+"text": "three",
+"type": "word",
+"start": 16.02,
+"end": 16.18
+},
+{
+"text": "decides",
+"type": "word",
+"start": 16.26,
+"end": 16.66
+},
+{
+"text": "it.",
+"type": "word",
+"start": 16.74,
+"end": 16.98
+},
+{
+"text": "Battery.",
+"type": "word",
+"start": 17.38,
+"end": 18.06
+},
+{
+"text": "New,",
+"type": "word",
+"start": 18.26,
+"end": 18.66
+},
+{
+"text": "the",
+"type": "word",
+"start": 18.82,
+"end": 18.9
+},
+{
+"text": "old",
+"type": "word",
+"start": 18.98,
+"end": 19.06
+},
+{
+"text": "one",
+"type": "word",
+"start": 19.14,
+"end": 19.22
+},
+{
+"text": "wins.",
+"type": "word",
+"start": 19.3,
+"end": 19.86
+},
+{
+"text": "But",
+"type": "word",
+"start": 20.42,
+"end": 20.5
+},
+{
+"text": "used?",
+"type": "word",
+"start": 20.66,
+"end": 21.26
+},
+{
+"text": "Eighty",
+"type": "word",
+"start": 21.46,
+"end": 21.7
+},
+{
+"text": "percent",
+"type": "word",
+"start": 21.78,
+"end": 22.1
+},
+{
+"text": "health.",
+"type": "word",
+"start": 22.18,
+"end": 22.78
+},
+{
+"text": "Seventeen",
+"type": "word",
+"start": 23.48,
+"end": 23.88
+},
+{
+"text": "e,",
+"type": "word",
+"start": 24.04,
+"end": 24.4
+},
+{
+"text": "two",
+"type": "word",
+"start": 24.52,
+"end": 24.6
+},
+{
+"text": "to",
+"type": "word",
+"start": 24.68,
+"end": 24.84
+},
+{
+"text": "one.",
+"type": "word",
+"start": 24.96,
+"end": 25.28
+},
+{
+"text": "Would",
+"type": "word",
+"start": 26.08,
+"end": 26.16
+},
+{
+"text": "you",
+"type": "word",
+"start": 26.24,
+"end": 26.32
+},
+{
+"text": "buy",
+"type": "word",
+"start": 26.4,
+"end": 26.48
+},
+{
+"text": "old,",
+"type": "word",
+"start": 26.64,
+"end": 27.04
+},
+{
+"text": "or",
+"type": "word",
+"start": 27.2,
+"end": 27.28
+},
+{
+"text": "new?",
+"type": "word",
+"start": 27.36,
+"end": 27.84
+}
+]

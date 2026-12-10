@@ -1,0 +1,71 @@
+<template>
+  <style>
+    @font-face { font-family: "Manrope"; font-weight: 800; src: url("assets/fonts/manrope-800.woff2") format("woff2"); }
+    @font-face { font-family: "PW Mono"; font-weight: 500; src: url("assets/fonts/jbmono-500.woff2") format("woff2"); }
+    @font-face { font-family: "PW Mono"; font-weight: 700; src: url("assets/fonts/jbmono-700.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    #tr-wrap { position: absolute; left: 0; top: 0; width: 1080px; height: 460px; }
+    /* round progress: 3 rounds, one segment each, the current round's name beside the count */
+    .tr-seg { position: absolute; top: 236px; width: 262px; height: 6px; border-radius: 3px; background: rgba(241,239,233,.16); overflow: hidden; }
+    .tr-fill { position: absolute; inset: 0; background: #f2c89e; transform-origin: 0 50%; transform: scaleX(0); }
+    .tr-count { opacity: 0; position: absolute; left: 90px; top: 196px; font: 700 24px/1 "PW Mono", monospace; letter-spacing: .14em; color: rgba(241,239,233,.55); }
+    .tr-name { opacity: 0; position: absolute; left: 238px; top: 196px; font: 700 24px/1 "PW Mono", monospace; letter-spacing: .14em; color: #f1efe9; white-space: nowrap; }
+    /* scoreboard: old on the left (as on the bench), new on the right */
+    #sb { opacity: 0; position: absolute; left: 90px; top: 262px; width: 850px; height: 112px; box-sizing: border-box; border-radius: 16px;
+      background: rgba(17,18,20,.74); border: 1px solid rgba(255,255,255,.08); }
+    .sb-side { position: absolute; top: 22px; width: 300px; color: #f1efe9; }
+    .sb-side b { display: block; font: 800 34px/1 "Manrope", sans-serif; letter-spacing: -.01em; white-space: nowrap; }
+    .sb-side i { display: block; margin-top: 10px; font: 700 20px/1 "PW Mono", monospace; font-style: normal; letter-spacing: .16em; color: rgba(241,239,233,.55); }
+    #sb-l { left: 30px; } #sb-r { right: 30px; text-align: right; }
+    #sb-score { position: absolute; left: 325px; top: 14px; width: 200px; text-align: center; font: 800 76px/1 "Manrope", sans-serif; letter-spacing: -.02em; color: #f1efe9; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .sc { display: inline-block; position: relative; min-width: 50px; }
+    .sc span { position: absolute; left: 0; right: 0; top: 0; opacity: 0; }
+    .sc span.z { position: relative; opacity: 1; }
+    #tr-handle { position: absolute; top: 194px; right: 140px; font: 500 24px/1 "PW Mono", monospace; color: rgba(241,239,233,.6); letter-spacing: .04em; }
+  </style>
+  <div id="root" data-composition-id="tracker" data-width="1080" data-height="1920">
+    <div id="tr-wrap" class="clip" data-start="0" data-duration="28.34" data-layout-allow-overlap>
+      <div id="tr-steps" style="opacity: 0;">
+        <div class="tr-count" id="tr-c0">01/03</div><div class="tr-count" id="tr-c1">02/03</div><div class="tr-count" id="tr-c2">03/03</div>
+        <div class="tr-name" id="tr-n0">SPEED</div><div class="tr-name" id="tr-n1">ZOOM</div><div class="tr-name" id="tr-n2">BATTERY · DECIDER</div>
+        <div class="tr-seg" style="left:90px"><div class="tr-fill" id="tr-f0"></div></div><div class="tr-seg" style="left:384px"><div class="tr-fill" id="tr-f1"></div></div>
+        <div class="tr-seg" style="left:678px"><div class="tr-fill" id="tr-f2"></div></div>
+      </div>
+      <div id="sb">
+        <div id="sb-l" class="sb-side"><b>13 Pro Max</b><i>2021 · USED</i></div>
+        <div id="sb-score" style="opacity: 0;"><span class="sc" id="sc-l"><span class="z" id="sl0">0</span><span id="sl1">1</span></span><span style="color: rgba(241,239,233,.4);"> – </span><span class="sc" id="sc-r"><span class="z" id="sr0">0</span><span id="sr1">1</span><span id="sr2">2</span></span></div>
+        <div id="sb-r" class="sb-side"><b>17e</b><i>2026 · NEW</i></div>
+      </div>
+      <div id="tr-handle" data-var-text="handle">@technerd</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const B = window.BEATS, tl = gsap.timeline({ paused: true });
+      tl.set("#tr-handle", { opacity: 1 }, 0);
+      // names + years with "One is 5 years old", score with "Which would you buy?"
+      tl.fromTo("#sb", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, B.age);
+      tl.fromTo("#sb-score", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)", immediateRender: false }, B.ask + 0.1);
+      // rounds
+      const T = [B.r1, B.r2, B.r3], END = [B.r2 - 0.2, B.r3 - 0.2, B.payoff];
+      tl.fromTo("#tr-steps", { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: false }, B.r1 - 0.1);
+      T.forEach((t, i) => {
+        tl.fromTo("#tr-n" + i, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out", immediateRender: false }, t);
+        tl.fromTo("#tr-c" + i, { opacity: 0 }, { opacity: 1, duration: 0.2, immediateRender: false }, t);
+        if (i > 0) { tl.to("#tr-n" + (i - 1), { opacity: 0, y: -10, duration: 0.16, ease: "power2.in" }, t - 0.2); tl.to("#tr-c" + (i - 1), { opacity: 0, duration: 0.15 }, t - 0.05); }
+        tl.fromTo("#tr-f" + i, { scaleX: 0 }, { scaleX: 1, duration: END[i] - t - 0.2, ease: "power2.inOut", immediateRender: false }, t + 0.2);
+      });
+      // score ticks: the digit flips (peach flash), one at a time
+      const tick = (from, to, at) => { tl.to(from, { opacity: 0, y: -24, duration: 0.14, ease: "power2.in" }, at);
+        tl.fromTo(to, { opacity: 0, y: 24, color: "#f2c89e" }, { opacity: 1, y: 0, duration: 0.2, ease: "back.out(2)", immediateRender: false }, at + 0.1);
+        tl.to(to, { color: "#f1efe9", duration: 0.5 }, at + 0.7); };
+      tick("#sr0", "#sr1", B.r1num + 0.45);        // 0-1: speed to the 17e
+      tick("#sl0", "#sl1", B.r2score - 0.05);      // 1-1: zoom to the 13 Pro Max
+      tick("#sr1", "#sr2", B.payoff + 0.35);       // 1-2: battery (used) to the 17e
+      // the HUD steps back for the CTA; gone before the loop so the last frame matches frame 0
+      tl.to(["#tr-steps"], { opacity: 0, duration: 0.25, ease: "power2.in" }, B.payoff + 0.1);
+      tl.to("#sb", { opacity: 0, duration: 0.25, ease: "power2.in" }, B.DUR - 0.6);
+      window.__timelines = window.__timelines || {}; window.__timelines["tracker"] = tl;
+    })();
+  </script>
+</template>

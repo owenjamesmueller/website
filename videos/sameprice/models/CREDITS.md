@@ -1,0 +1,4 @@
+- "Apple iPhone 13 Pro Max" by DatSketch (https://sketchfab.com/3d-models/apple-iphone-13-pro-max-4328dea00e47497dbeac73c556121bc9), CC Attribution
+- "iPhone 13 Pro Max" by Reaper3D (https://sketchfab.com/3d-models/iphone-13-pro-max-4f92b60d824a42c89bbf1833374c4f73), CC Attribution
+- "iPhone 16e White" by EV_car2013 (https://sketchfab.com/3d-models/iphone-16e-white-b38579c4ce9942748bf66c71a8241b6c), CC Attribution
+- "apple iphone 16e" by Maroi Mister Let Me Think Official 3D Studio (https://sketchfab.com/3d-models/apple-iphone-16e-c41a8a5e2c2440b6808e632840f6ef69), CC Attribution

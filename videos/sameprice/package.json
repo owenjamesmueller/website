@@ -1,0 +1,11 @@
+{
+  "name": "sameprice",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.9.20 preview",
+    "check": "npx --yes hyperframes@0.9.20 check",
+    "render": "npx --yes hyperframes@0.9.20 render --fps 60 --quality delivery --output renders/sameprice.mp4",
+    "publish": "npx --yes hyperframes@0.9.20 publish"
+  }
+}

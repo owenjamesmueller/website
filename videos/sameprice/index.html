@@ -1,0 +1,91 @@
+<!doctype html>
+<!--
+  "Same price. One is 5 years old." iPhone 17e vs used iPhone 13 Pro Max (Peach World 3D), 1080x1920, 60 fps. Duration and every beat: assets/beats.js.
+  The world is drawn by render(t) from one linear GSAP clock. World-anchored labels live here (they follow 3D points every frame).
+  Tracker + budget meter, cards and captions are sub-compositions. No sound-effect audio: real-sfx adds it from docs/cues.json.
+-->
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=1080, height=1920" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/beats.js"></script>
+<script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }</script>
+<style>
+  @font-face { font-family: "Manrope"; font-weight: 700; src: url("assets/fonts/manrope-700.woff2") format("woff2"); }
+  @font-face { font-family: "Manrope"; font-weight: 800; src: url("assets/fonts/manrope-800.woff2") format("woff2"); }
+  @font-face { font-family: "PW Mono"; font-weight: 500; src: url("assets/fonts/jbmono-500.woff2") format("woff2"); }
+  @font-face { font-family: "PW Mono"; font-weight: 700; src: url("assets/fonts/jbmono-700.woff2") format("woff2"); }
+  :root { --accent:#f2c89e; --ink:#f1efe9; --plate:rgba(17,18,20,.74); }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:#0e0f11; }
+  #root { position:relative; width:100%; height:100%; }
+  #bg { position:absolute; inset:0; background:radial-gradient(120% 70% at 50% 45%, #22242a 0%, #17181b 45%, #0e0f11 100%); }
+  #world-canvas { position:absolute; left:0; top:0; width:1080px; height:1920px; }
+  #scrim { position:absolute; left:0; top:0; width:1080px; height:460px; pointer-events:none;
+    background:linear-gradient(180deg, rgba(14,15,17,.92) 0%, rgba(14,15,17,.7) 50%, rgba(14,15,17,0) 100%); }
+  #grain { position:absolute; inset:0; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+    background:radial-gradient(140% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%); }
+  .wl { position:absolute; inset:0; pointer-events:none; }
+  .wl svg line, .wl svg circle { opacity:0; }
+  .wl svg { position:absolute; inset:0; width:1080px; height:1920px; overflow:visible; }
+  .wl-plate { opacity:0; position:absolute; left:0; top:0; padding:12px 18px 12px 22px; background:var(--plate);
+    border:1px solid rgba(255,255,255,.08); border-radius:8px; font:500 28px/1 "PW Mono", monospace; color:var(--ink); white-space:nowrap; }
+  .wl-plate b { display:block; margin-bottom:8px; font:700 22px/1 "PW Mono", monospace; letter-spacing:.16em; color:rgba(241,239,233,.62); }
+  .wl-plate i { font-style:normal; color:var(--accent); }
+  .wl-plate::before { content:""; position:absolute; left:0; top:8px; bottom:8px; width:4px; border-radius:2px; background:var(--accent); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="28.34" data-width="1080" data-height="1920">
+  <div id="bg" class="clip" data-start="0" data-duration="28.34" data-track-index="0" style="z-index:1"></div>
+  <canvas id="world-canvas" class="clip" data-start="0" data-duration="28.34" data-track-index="1" width="1080" height="1920" style="z-index:2"></canvas>
+  <div id="grain" class="clip" data-start="0" data-duration="28.34" data-track-index="2" data-layout-ignore style="z-index:3"></div>
+  <div id="scrim" class="clip" data-start="0" data-duration="28.34" data-track-index="2" data-layout-ignore style="z-index:5"></div>
+
+  <div id="lb-lensOld" class="wl clip" data-start="0" data-duration="28.34" data-track-index="4" style="z-index:7">
+    <svg viewBox="0 0 1080 1920"><line id="lb-lensOld-line" stroke="#f1efe9" stroke-width="1.5"/><circle id="lb-lensOld-ring" r="9" fill="none" stroke="#f1efe9" stroke-width="2.5"/></svg>
+    <div id="lb-lensOld-plate" class="wl-plate"><b>13 PRO MAX · TELEPHOTO</b>77 mm · <i>3× optical</i></div>
+  </div>
+  <div id="lb-lensNew" class="wl clip" data-start="0" data-duration="28.34" data-track-index="4" style="z-index:7">
+    <svg viewBox="0 0 1080 1920"><line id="lb-lensNew-line" stroke="#f1efe9" stroke-width="1.5"/><circle id="lb-lensNew-ring" r="9" fill="none" stroke="#f1efe9" stroke-width="2.5"/></svg>
+    <div id="lb-lensNew-plate" class="wl-plate"><b>17e · ONE CAMERA</b>48 MP · <i>2× crop</i></div>
+  </div>
+
+  <div id="tracker" data-composition-id="tracker" data-composition-src="compositions/tracker.html"
+    data-start="0" data-duration="28.34" data-track-index="5" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:8"></div>
+  <div id="cards" data-composition-id="cards" data-composition-src="compositions/cards.html"
+    data-start="0" data-duration="28.34" data-track-index="6" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:8"></div>
+  <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
+    data-start="0" data-duration="28.34" data-track-index="7" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:9"></div>
+
+  <!-- voice only; NO sound-effect audio (real-sfx adds it after the render) -->
+  <audio id="voice" class="clip" src="assets/voice.wav" data-start="0" data-duration="28.34" data-track-index="8" data-volume="1"></audio>
+</div>
+
+<script>
+(function () {
+  var B = window.BEATS, DUR = B.DUR, clock = { t: 0 }, world = { clock: clock, render: null };
+  window.__world = world;
+  window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+  window.__hf.buildReady.world = new Promise(function (r) { world.ready = r; });
+  var tl = gsap.timeline({ paused: true });
+  tl.to(clock, { t: DUR, duration: DUR, ease: "none", onUpdate: function () { if (world.render) world.render(clock.t); } }, 0);
+
+  function label(id, t, out) {
+    tl.fromTo("#" + id + "-ring", { scale: 0, opacity: 1, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.14, ease: "back.out(2)" }, t);
+    tl.fromTo("#" + id + "-line", { opacity: 0 }, { opacity: 1, duration: 0.12 }, t + 0.06);
+    tl.fromTo("#" + id + "-plate", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.22, ease: "power3.out" }, t + 0.12);
+    tl.to(["#" + id + "-ring", "#" + id + "-line", "#" + id + "-plate"], { opacity: 0, duration: 0.2, ease: "power2.in" }, out);
+  }
+  // one plate per part, the moment it lands; gone just before the next part arrives
+  // round 2: the two cameras, while the backs face the lens
+  label("lb-lensOld", B.r2res + 0.35, B.r2res + 1.3);
+  label("lb-lensNew", B.r2 + 1.05, B.r2res + 1.3);
+
+  window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+})();
+</script>
+
+<script type="module" src="assets/main.js"></script>
+</body>
+</html>

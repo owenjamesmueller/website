@@ -1,0 +1,11 @@
+<!doctype html><html><head><style>@font-face{font-family:"Manrope";font-weight:700;src:url("../assets/fonts/manrope-700.woff2")}@font-face{font-family:"Manrope";font-weight:800;src:url("../assets/fonts/manrope-800.woff2")}@font-face{font-family:"PW Mono";font-weight:500;src:url("../assets/fonts/jbmono-500.woff2")}@font-face{font-family:"PW Mono";font-weight:700;src:url("../assets/fonts/jbmono-700.woff2")}</style></head><body style="margin:0;background:#000">
+<canvas id="world-canvas" width="1080" height="1920" style="width:1080px;height:1920px;display:block"></canvas>
+<script src="../assets/beats.js"></script>
+<script type="importmap">{ "imports": { "three": "../assets/vendor/three/three.module.js", "three/addons/": "../assets/vendor/three/addons/" } }</script>
+<script>window.__world = { clock: { t: 0.5 }, render: null, ready() { window.__ready = true; } };</script>
+<script type="module">
+  // path fix: world.js loads textures relative to the page
+  document.querySelector('base') || (() => { const b = document.createElement('base'); b.href = '../'; document.head.prepend(b); })();
+</script>
+<script type="module" src="../assets/main.js"></script>
+</body></html>

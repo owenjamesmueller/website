@@ -1,0 +1,44 @@
+<!doctype html><html><head><base href="../../"><style>@font-face{font-family:"Manrope";font-weight:700;src:url("assets/fonts/manrope-700.woff2")}@font-face{font-family:"Manrope";font-weight:800;src:url("assets/fonts/manrope-800.woff2")}@font-face{font-family:"PW Mono";font-weight:500;src:url("assets/fonts/jbmono-500.woff2")}@font-face{font-family:"PW Mono";font-weight:700;src:url("assets/fonts/jbmono-700.woff2")}body{margin:0;background:#000}</style></head><body>
+<canvas id="c" width="960" height="720"></canvas>
+<script type="importmap">{ "imports": { "three": "./assets/vendor/three/three.module.js", "three/addons/": "./assets/vendor/three/addons/" } }</script>
+<script type="module">
+// Part lab: one part alone on a seamless studio sweep (soft top box + rim lights) so it can be compared with its reference photos.
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RectAreaLightUniformsLib } from "three/addons/lights/RectAreaLightUniformsLib.js";
+import { buildWorld } from "./assets/world.js";
+RectAreaLightUniformsLib.init();
+const cv = document.getElementById("c"), R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: true });
+R.setPixelRatio(1); R.toneMapping = THREE.NeutralToneMapping; R.toneMappingExposure = 1.0; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); const pm = new THREE.PMREMGenerator(R); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.55;
+const W = await buildWorld(scene);
+const lab = new THREE.Scene(); lab.environment = scene.environment; lab.environmentIntensity = 0.55;
+const bgCol = new THREE.Color(0x2a2c30); lab.background = bgCol;
+const sweep = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ color: 0x3a3c40, roughness: 0.85 })); sweep.rotation.x = -Math.PI / 2; sweep.receiveShadow = true; lab.add(sweep);
+const key = new THREE.RectAreaLight(0xffffff, 9, 1.2, 0.8); key.position.set(0.3, 1.4, 0.6); key.lookAt(0, 0, 0); lab.add(key);
+const rim = new THREE.RectAreaLight(0xdfe8ff, 6, 1.4, 0.3); rim.position.set(-0.9, 0.6, -0.8); rim.lookAt(0, 0.05, 0); lab.add(rim);
+const fill = new THREE.RectAreaLight(0xfff2e6, 2.5, 1, 1); fill.position.set(1.2, 0.4, 0.9); fill.lookAt(0, 0.05, 0); lab.add(fill);
+const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(0.4, 1.5, 0.7); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -0.4, right: 0.4, top: 0.4, bottom: -0.4, near: 0.1, far: 4 }); sun.shadow.bias = -0.0004; lab.add(sun);
+const cam = new THREE.PerspectiveCamera(30, 960 / 720, 0.005, 20);
+const soft = new THREE.RectAreaLight(0xffffff, 0, 1.6, 1.0); lab.add(soft);
+const B = W.B;
+const pick = W.parts;   // world.js returns parts: { name: () => Object3D } for every part to check (gpuA, cpuC, coolerB, caseA, ...)
+  am4: () => B[0].cpu, am5: () => B[1].cpu, tr: () => B[2].cpu, caseA: () => B[0].grp, caseB: () => B[1].grp, caseC: () => B[2].grp, rad: () => B._radB, ram: () => W.P.ramDelta, psuB: () => W.P.psuB, psuC: () => W.P.psuC, boardC: () => W.P.boardC, boardB: () => W.P.boardB, boardA: () => W.P.boardA, ddr4: () => W.P.ddr4, rdimm: () => W.P.rdimm };
+let holder = null;
+// view: {part, az, el, dist, fov, rot:[x,y,z] (part orientation, deg), look:[dx,dy,dz], bg}
+window.shot = (v) => { if (holder) { lab.remove(holder); }
+  const src = pick[v.part](); const o = src.clone(true); o.position.set(0, 0, 0); o.rotation.set(...(v.rot || [0, 0, 0]).map(d => d * Math.PI / 180)); o.scale.setScalar(1);
+  o.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } if (m.isLight) m.intensity = 0; });
+  holder = new THREE.Group(); holder.add(o); lab.add(holder); holder.updateMatrixWorld(true);
+  const bb = new THREE.Box3().setFromObject(o); const c = bb.getCenter(new THREE.Vector3()), sz = bb.getSize(new THREE.Vector3());
+  o.position.sub(new THREE.Vector3(c.x, bb.min.y, c.z)); holder.updateMatrixWorld(true);
+  const r = sz.length() / 2, d = (v.dist || 1) * r / Math.tan((v.fov || 30) * Math.PI / 360) * 1.05, az = (v.az ?? 30) * Math.PI / 180, el = (v.el ?? 25) * Math.PI / 180;
+  const tgt = new THREE.Vector3(...(v.look || [0, 0, 0])).add(new THREE.Vector3(0, sz.y / 2, 0));
+  cam.fov = v.fov || 30; cam.position.set(tgt.x + d * Math.cos(el) * Math.sin(az), tgt.y + d * Math.sin(el), tgt.z + d * Math.cos(el) * Math.cos(az)); cam.lookAt(tgt); cam.updateProjectionMatrix();
+  sun.position.set(tgt.x + 0.4, tgt.y + 1.5, tgt.z + 0.7); sun.target.position.copy(tgt); lab.add(sun.target);
+  const s = Math.max(sz.x, sz.z) * 1.2 + 0.3; Object.assign(sun.shadow.camera, { left: -s, right: s, top: s, bottom: -s }); sun.shadow.camera.updateProjectionMatrix();
+  if (v.bg) { lab.background = new THREE.Color(v.bg); sweep.material.color.set(v.bg); } else { lab.background = bgCol; sweep.material.color.set(0x3a3c40); }
+  soft.intensity = v.soft || 0; soft.position.copy(cam.position).add(new THREE.Vector3(0, 0.35, 0)); soft.lookAt(tgt);
+  R.toneMappingExposure = v.exp || 1.0; R.render(lab, cam); return true; };
+window.__ready = true;
+</script></body></html>
