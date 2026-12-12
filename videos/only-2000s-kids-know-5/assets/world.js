@@ -5,6 +5,8 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { buildRazr } from "./razr.js";
+import { simulateCloth, clothMesh } from "./cloth.js";
 
 export function mulberry32(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a);
   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -63,78 +65,89 @@ export async function buildWorld(scene) {
   const M = {}, P = {}, A = {}, screens = [], pucks = [];
   const peel = heightNormal(256, 11, 2600, 1.5, 4.5, 2.2);
 
-  // ===== the display cabinet: dusty walnut, 3 rows (2 + 2 + 1 wide), stands on the bench against the pegboard =====
-  const CW = 0.48, CH = 0.612, CD = 0.17, T = 0.018, CZ = -0.6 + 0.004 + CD / 2;      // back panel just off the pegboard
-  const cab = new THREE.Group(); cab.name = "cabinet"; scene.add(cab);
-  { const [map, nor, rough] = await texSet("assets/env/textures/dark_wood", [1, 1]);
-    const mk = (rep, rot = 0) => { const m = new THREE.MeshStandardMaterial({ color: 0xb08a6c, roughness: 0.72, envMapIntensity: 0.5 });
-      if (map) { for (const [key, t] of [["map", map], ["normalMap", nor], ["roughnessMap", rough]]) { if (!t) continue; const c = t.clone(); c.repeat.set(...rep); c.rotation = rot; c.needsUpdate = true; m[key] = c; } m.normalScale = new THREE.Vector2(0.6, 0.6); }
+  // ===== the display cabinet: lacquered American walnut (CC0 veneer scan), 3 rows (2 + 2 + 1 wide), stands on the bench against the pegboard =====
+  const CW = 0.42, CD = 0.15, T = 0.018, CZ = -0.6 + 0.004 + CD / 2;
+  const cab = new THREE.Group(); cab.name = "cabinet"; scene.add(cab); const boards = [];
+  { const [map, nor, rough] = await texSet("assets/env/textures/american_walnut_veneer", [1, 1]);
+    const mk = (rep, rot = 0, tint = 0xd89a70, cc = 0.45, env = 0.55) => { const m = new THREE.MeshPhysicalMaterial({ color: tint, roughness: 0.6, envMapIntensity: env, clearcoat: cc, clearcoatRoughness: 0.32 });
+      if (map) { for (const [key, t] of [["map", map], ["normalMap", nor], ["roughnessMap", rough]]) { if (!t) continue; const c = t.clone(); c.repeat.set(...rep); c.rotation = rot; c.needsUpdate = true; m[key] = c; } m.normalScale = new THREE.Vector2(0.5, 0.5); }
       return m; };
-    M.woodH = mk([1.2, 0.35]); M.woodV = mk([0.35, 1.2], Math.PI / 2); M.woodBack = mk([1.0, 1.3]); M.woodBack.color.set(0x5e4636); }
-  // dust: a soft grey film with fluff and specks on every upward face; clean footprints where things stood
-  const dustTex = (w, h, clear = []) => canvasTex(512, Math.round(512 * h / w), (g, W, H) => {
+    M.woodH = mk([0.75, 0.22], 0, 0x8f5d40, 0.0, 0.14); M.woodV = mk([0.22, 0.95], Math.PI / 2); M.woodBack = mk([0.7, 0.9], Math.PI / 2, 0xb07c58); M.woodEdge = mk([0.6, 0.05]); }
+  // dust: a fine, even film (heavier toward the back, where no hand reaches), soft clean footprints where things stood
+  const dustTex = (w, h, clear = []) => canvasTex(1024, Math.round(1024 * h / w), (g, W, H) => {
     const rnd = mulberry32(Math.round(w * 1e4 + h * 1e3)); g.clearRect(0, 0, W, H);
-    for (let i = 0; i < 2600; i++) { const x = rnd() * W, y = rnd() * H, r = 1 + rnd() * 6, a = 0.03 + rnd() * 0.08; g.fillStyle = `rgba(196,190,178,${a})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
-    for (let i = 0; i < 900; i++) { const v = 170 + rnd() * 60 | 0; g.fillStyle = `rgba(${v},${v - 6},${v - 14},${0.25 + rnd() * 0.4})`; g.fillRect(rnd() * W, rnd() * H, 1 + rnd() * 1.5, 1 + rnd() * 1.5); }
-    g.strokeStyle = "rgba(205,200,190,0.35)"; g.lineWidth = 1; for (let i = 0; i < 26; i++) { g.beginPath(); let x = rnd() * W, y = rnd() * H; g.moveTo(x, y); for (let k = 0; k < 6; k++) { x += (rnd() - 0.5) * 18; y += (rnd() - 0.5) * 18; g.lineTo(x, y); } g.stroke(); }   // fibres
-    const grad = g.createLinearGradient(0, 0, 0, H); grad.addColorStop(0, "rgba(150,145,136,0.16)"); grad.addColorStop(1, "rgba(150,145,136,0.05)"); g.fillStyle = grad; g.fillRect(0, 0, W, H);   // heavier toward the back
+    const grad = g.createLinearGradient(0, 0, 0, H); grad.addColorStop(0, "rgba(140,135,128,0.09)"); grad.addColorStop(0.75, "rgba(140,135,128,0.04)"); grad.addColorStop(1, "rgba(140,135,128,0.015)"); g.fillStyle = grad; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 26000; i++) { const v = 150 + rnd() * 70 | 0; g.fillStyle = `rgba(${v - 20},${v - 24},${v - 30},${0.04 + rnd() * 0.08})`; g.fillRect(rnd() * W, rnd() * H, 1, 1); }
+    for (let i = 0; i < 260; i++) { const v = 200 + rnd() * 40 | 0; g.fillStyle = `rgba(${v},${v - 3},${v - 8},${0.25 + rnd() * 0.3})`; g.fillRect(rnd() * W, rnd() * H, 1.6, 1.6); }
     g.globalCompositeOperation = "destination-out";
-    for (const [u0, v0, u1, v1] of clear) { g.filter = "blur(3px)"; g.fillStyle = "rgba(0,0,0,0.85)"; g.beginPath(); g.roundRect(u0 * W, v0 * H, (u1 - u0) * W, (v1 - v0) * H, 6); g.fill(); g.filter = "none"; } });
+    for (const [u0, v0, u1, v1] of clear) { g.filter = "blur(10px)"; g.fillStyle = "rgba(0,0,0,0.8)"; g.beginPath(); g.roundRect(u0 * W, v0 * H, (u1 - u0) * W, (v1 - v0) * H, 14); g.fill(); g.filter = "none"; } });
   const dust = (w, d, x, y, z, clear) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ map: dustTex(w, d, clear), transparent: true, roughness: 1, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
     m.rotation.x = -Math.PI / 2; m.position.set(x, y + 0.0004, z); m.receiveShadow = true; m.renderOrder = 2; cab.add(m); return m; };
+  const board = (w, h, d, mat, x, y, z, r = 0.0015) => { const m = box(cab, w, h, d, mat, x, y, z, r); boards.push(m); return m; };
   // carcass
   const X0 = -CW / 2, IW = (CW - 3 * T) / 2;
-  const rows = [{ h: 0.2 }, { h: 0.17 }, { h: 0.17 }];   // bottom (Zune, wide) to top
+  const rows = [{ h: 0.175 }, { h: 0.155 }, { h: 0.155 }];   // bottom (Zune, wide) to top
   let y = 0; const floors = [];
-  box(cab, CW, T, CD, M.woodH, 0, T / 2, CZ, 0.0015); floors.push(T);
-  for (const r of rows) { y += T + r.h; box(cab, CW, T, CD, M.woodH, 0, y + T / 2, CZ, 0.0015); floors.push(y + T); }
-  const TOP = y + T;                                                                            // = CH
-  box(cab, T, TOP, CD, M.woodV, X0 + T / 2, TOP / 2, CZ, 0.0015); box(cab, T, TOP, CD, M.woodV, -X0 - T / 2, TOP / 2, CZ, 0.0015);
-  box(cab, CW, TOP, 0.008, M.woodBack, 0, TOP / 2, CZ - CD / 2 + 0.004, 0.001);
-  const midY0 = floors[1], midTop = floors[3] - T;                                               // centre divider through the two upper rows
-  box(cab, T, midTop - midY0, CD - 0.004, M.woodV, 0, (midY0 + midTop) / 2, CZ - 0.002, 0.0012);
-  // a small kick plinth so the cabinet sits on the bench, not floating
-  box(cab, CW - 0.02, 0.012, CD - 0.02, new THREE.MeshStandardMaterial({ color: 0x241a14, roughness: 0.8 }), 0, -0.006 + 0.0, CZ, 0.001);
+  board(CW, T, CD, M.woodH, 0, T / 2, CZ); floors.push(T);
+  for (const r of rows) { y += T + r.h; board(CW, T, CD, M.woodH, 0, y + T / 2, CZ); floors.push(y + T); }
+  const TOP = y + T;
+  // the top overhangs a little with a rounded front edge, like real furniture
+  board(CW + 0.016, 0.012, CD + 0.012, M.woodH, 0, TOP + 0.006, CZ + 0.004, 0.004);
+  board(T, TOP, CD, M.woodV, X0 + T / 2, TOP / 2, CZ); board(T, TOP, CD, M.woodV, -X0 - T / 2, TOP / 2, CZ);
+  board(CW, TOP, 0.008, M.woodBack, 0, TOP / 2, CZ - CD / 2 + 0.004, 0.001);
+  const midY0 = floors[1], midTop = floors[3] - T;
+  board(T, midTop - midY0, CD - 0.004, M.woodV, 0, (midY0 + midTop) / 2, CZ - 0.002, 0.0012);
+  // plinth: a recessed dark kick so the cabinet stands on the bench
+  box(cab, CW - 0.02, 0.012, CD - 0.02, new THREE.MeshStandardMaterial({ color: 0x1d1612, roughness: 0.8 }), 0, -0.006, CZ, 0.001);
   cab.position.y = 0.012;
-  // cubby centres (cabinet space): [x, floorY]
   const cubX = { L: X0 + T + IW / 2, R: -X0 - T - IW / 2, C: 0 };
   const SLOT = { ipod: [cubX.L, floors[2]], razr: [cubX.R, floors[2]], ds: [cubX.L, floors[1]], psp: [cubX.R, floors[1]], zune: [cubX.C, floors[0]] };
   A.cab = { CW, CH: TOP, CD, CZ, front: CZ + CD / 2, floors, cubX, IW, SLOT, y0: 0.012 };
 
-  // ===== puck lights: one warm LED puck under each cubby's ceiling; off (dusty, dim) until its item is named =====
+  // ===== puck lights: one warm LED puck under each cubby's ceiling; off until its item is named =====
   const puckM = new THREE.MeshStandardMaterial({ color: 0x8d9096, roughness: 0.35, metalness: 0.9 });
   for (const [k, [x, fy]] of Object.entries(SLOT)) {
     const ceil = k === "zune" ? floors[1] - T : (k === "ipod" || k === "razr") ? floors[3] - T : floors[2] - T;
-    const pz = CZ + CD / 2 - 0.05;
-    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.006, 32), puckM); ring.position.set(x, ceil - 0.003, pz); cab.add(ring);
-    const lens = new THREE.Mesh(new THREE.CircleGeometry(0.014, 32), new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0xffc58a, emissiveIntensity: 0 }));
-    lens.rotation.x = Math.PI / 2; lens.position.set(x, ceil - 0.0062, pz); cab.add(lens);
-    const s = new THREE.SpotLight(0xffc996, 0, 0.6, 0.9, 0.85, 1.6); s.position.set(x, ceil - 0.008, pz); s.target.position.set(x, fy, pz - 0.03); cab.add(s, s.target);
-    pucks.push({ key: k, lens, light: s, max: k === "zune" ? 3.2 : k === "ipod" ? 0.16 : 2.4 }); }
-  // dust on the floors of every cubby (clean footprints under each item) and on the cabinet top
-  dust(CW - 2 * T, CD - 0.01, 0, TOP, CZ, []);
-  dust(CW - 2 * T, CD - 0.01, 0, floors[0], CZ, [[0.38, 0.45, 0.62, 0.72]]);
-  for (const fi of [1, 2]) { dust(IW, CD - 0.01, cubX.L, floors[fi], CZ, [[0.22, 0.3, 0.78, 0.75]]); dust(IW, CD - 0.01, cubX.R, floors[fi], CZ, [[0.1, 0.35, 0.9, 0.75]]); }
+    const pz = CZ + CD / 2 - 0.045;
+    const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.005, 40), puckM); ring.position.set(x, ceil - 0.0025, pz); cab.add(ring);
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(0.0125, 40), new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0xffd0a0, emissiveIntensity: 0 }));
+    lens.rotation.x = Math.PI / 2; lens.position.set(x, ceil - 0.0052, pz); cab.add(lens);
+    const s = new THREE.SpotLight(0xffd2a6, 0, 0.6, 0.95, 0.8, 1.6); s.position.set(x, ceil - 0.008, pz); s.target.position.set(x, fy, pz - 0.035); cab.add(s, s.target);
+    pucks.push({ key: k, lens, light: s, max: { zune: 1.5, ipod: 0.2, razr: 0.6, ds: 2.4, psp: 2.0 }[k] }); }
+  dust(CW + 0.012, CD + 0.008, 0, TOP + 0.012, CZ + 0.004, []);
+  dust(CW - 2 * T, CD - 0.006, 0, floors[0], CZ, [[0.4, 0.34, 0.6, 0.66]]);
+  for (const fi of [1, 2]) { dust(IW, CD - 0.006, cubX.L, floors[fi], CZ, [[0.22, 0.3, 0.78, 0.72]]); dust(IW, CD - 0.006, cubX.R, floors[fi], CZ, [[0.06, 0.3, 0.94, 0.72]]); }
 
   // ===== the five gadgets =====
-  const lean = -0.13;                                                                            // standing items lean back on a clear acrylic easel
-  const acrylic = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.08, transmission: 0.0, transparent: true, opacity: 0.07, envMapIntensity: 0.7, clearcoat: 1, clearcoatRoughness: 0.05, specularIntensity: 0.6, depthWrite: false });
-  function easel(x, fy, w) { const g = new THREE.Group(); box(g, w, 0.003, 0.03, acrylic, 0, 0.0015, 0.0, 0.0008, false);
-    const back = box(g, w * 0.6, 0.06, 0.003, acrylic, 0, 0.03, -0.022, 0.0008, false); back.rotation.x = lean; g.position.set(x, fy, CZ + 0.012); cab.add(g); return g; }
-  const home = (k, z = 0.012) => { const [x, fy] = SLOT[k]; return new THREE.Vector3(x, fy + 0.012 + 0.003, CZ + z); };   // cabinet y0 baked in
-  function place(k, grp, z) { grp.userData.home = home(k, z); grp.userData.homeRot = new THREE.Euler(k === "ds" ? 0 : lean, 0, 0); grp.position.copy(grp.userData.home); grp.rotation.copy(grp.userData.homeRot); scene.add(grp); P[k] = grp; }
+  const lean = -0.13;                                                                            // standing items lean back on a black wire display stand
+  const wire = new THREE.MeshPhysicalMaterial({ color: 0x18191c, roughness: 0.42, metalness: 0.2, clearcoat: 0.4, clearcoatRoughness: 0.25 });
+  const RW = 0.0012;
+  function stand(k, zf, zb, w, h) {            // zf/zb: the item's front/back face z (local, before the lean); built in the item's home frame
+    const g = new THREE.Group(), tube = (pts, closed = false) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p)), closed, "catmullrom", 0.02), 64, RW, 10, closed), wire); m.castShadow = m.receiveShadow = true; g.add(m); };
+    const back = (yy) => [-Math.sin(-lean) * yy + zb * Math.cos(lean) - RW * 1.6, yy];             // the item's leaned back plane, just behind it
+    const zBase = zb - 0.045, hx = w / 2;
+    for (const s of [-1, 1]) {
+      const [z0, y0] = back(RW), [z1, y1] = back(h);
+      // one bent wire per side: front hook -> along the floor -> up the back support -> top
+      tube([[s * hx, RW + 0.006, zf + RW * 2.2], [s * hx, RW + 0.0005, zf + RW * 2.6], [s * hx, RW, zf - 0.004], [s * hx, RW, z0 + 0.004], [s * hx, RW + 0.002, z0], [s * hx * 0.96, y1 * 0.5, back(y1 * 0.5)[0]], [s * hx * 0.8, y1, z1]]);
+      // rear leg: from the support's middle back down to the floor
+      tube([[s * hx * 0.94, y1 * 0.55, back(y1 * 0.55)[0] - 0.001], [s * hx * 0.94, y1 * 0.25, (back(y1 * 0.3)[0] + zBase) / 2], [s * hx * 0.94, RW, zBase]]); }
+    tube([[-hx * 0.8, h, back(h)[0]], [0, h + 0.0035, back(h + 0.0035)[0]], [hx * 0.8, h, back(h)[0]]]);              // top bar
+    tube([[-hx * 0.94, RW, zBase], [hx * 0.94, RW, zBase]]);                                                          // rear foot bar
+    const [x, fy] = SLOT[k]; g.position.set(x, fy + 0.012, CZ + 0.012); cab.parent.add(g); g.userData.k = k; return g; }
+  const home = (k) => { const [x, fy] = SLOT[k]; return new THREE.Vector3(x, fy + 0.012 + 2 * RW, CZ + 0.012); };
+  function place(k, grp) { grp.userData.home = home(k); grp.userData.homeRot = new THREE.Euler(k === "ds" ? 0 : lean, 0, 0); grp.position.copy(grp.userData.home); grp.rotation.copy(grp.userData.homeRot); scene.add(grp); P[k] = grp; }
   const screenOf = (grp, re, key) => { grp.traverse(m => { if (m.isMesh && re.test((m.material && m.material.name) || "")) { const mats = Array.isArray(m.material) ? m.material : [m.material];
     m.material = mats.map(mt => { const c = mt.clone(); c.emissive = new THREE.Color(0xffffff); c.emissiveMap = c.map; c.emissiveIntensity = 0; c.userData.k = 0.5; c.color = new THREE.Color(0x1a1a1a); c.roughness = 0.12; c.metalness = 0; screens.push({ key, mat: c }); return c; }); if (m.material.length === 1) m.material = m.material[0]; } }); };
+  const zr = (g) => { const s = g.userData.size; return [s.z / 2, -s.z / 2]; };
 
   // #1 iPod 5th generation (video), white, 30 GB: 103.5 x 61.8 x 11 mm
-  { const g = await loadModel("ipod.glb", { height: 0.1035 }); place("ipod", g); easel(SLOT.ipod[0], SLOT.ipod[1] + 0.0, 0.05);
-    // the model ships a maker logo on its steel back and mirror-smooth/fully metal materials: give it a real 5G back and finishes
+  { const g = await loadModel("ipod.glb", { height: 0.1035 }); place("ipod", g); stand("ipod", ...zr(g), 0.044, 0.058);
     const mats = []; g.traverse(m => { if (!m.isMesh) return; const mt = m.material; mats.push(mt.name);
-      if (mt.name === "initialShadingGroup") { m.material = new THREE.MeshPhysicalMaterial({ color: 0xe6e5e1, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.06, envMapIntensity: 0.5 }); return; }   // white polycarbonate front
-      if (mt.name === "blinn4SG") { m.material = new THREE.MeshPhysicalMaterial({ color: 0xc9ccd0, metalness: 1, roughness: 0.18, envMapIntensity: 0.85 }); return; }                   // polished steel
-      if (mt.name === "blinn2SG") return;                                   // the screen
+      if (mt.name === "initialShadingGroup") { m.material = new THREE.MeshPhysicalMaterial({ color: 0xf1f1ef, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 0.45, sheen: 0 }); return; }   // white polycarbonate front
+      if (mt.name === "blinn4SG") { m.material = new THREE.MeshPhysicalMaterial({ color: 0xc9ccd0, metalness: 1, roughness: 0.14, envMapIntensity: 0.9 }); return; }
+      if (mt.name === "blinn2SG") return;
       if ("transmission" in mt) mt.transmission = 0; mt.metalnessMap = mt.roughnessMap = null; mt.metalness = 0; mt.roughness = 0.3; mt.envMapIntensity = 0.55; mt.needsUpdate = true; });
-    // the logo is modelled into the back, so a new polished back plate covers it (rounded by its alpha), 0.3 mm proud
     { const sz = g.userData.size, W = sz.x - 0.0016, H = sz.y - 0.0016;
       const tex = canvasTex(512, Math.round(512 * H / W), (c, w, h) => { const r = w * 0.11; c.save(); c.beginPath(); c.roundRect(0, 0, w, h, r); c.clip();
         const gr = c.createLinearGradient(0, 0, w, h); gr.addColorStop(0, "#d9dbde"); gr.addColorStop(0.5, "#c4c7cb"); gr.addColorStop(1, "#d2d4d7"); c.fillStyle = gr; c.fillRect(0, 0, w, h);
@@ -144,18 +157,36 @@ export async function buildWorld(scene) {
       const plate = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshPhysicalMaterial({ map: tex, metalness: 1, roughness: 0.1, envMapIntensity: 0.9, alphaTest: 0.5, side: THREE.FrontSide }));
       plate.rotation.y = Math.PI; plate.position.set(0, sz.y / 2, -sz.z / 2 - 0.0003); plate.castShadow = true; g.add(plate); }
     g.userData.mats = mats; A.ipodMats = mats; }
-  // #2 Motorola Razr V3, silver: 98 x 53 x 13.9 mm closed; the model is open, so it is split at the hinge and starts closed
-  { const g = await loadModel("razr.glb", { height: 0.19 }); place("razr", g); easel(SLOT.razr[0], SLOT.razr[1], 0.045); A.razrSize = g.userData.size.toArray(); }
+  // #2 Motorola Razr V3, silver: 98 x 53 x 13.9 mm closed; modelled in razr.js, starts closed
+  { const g = buildRazr(screens, peel); place("razr", g); g.userData.pivot.rotation.x = Math.PI; stand("razr", 0.0105, -0.0035, 0.04, 0.05); A.razrSize = g.userData.size.toArray(); }
   // #3 Nintendo DS Lite, onyx black: 133 x 73.9 x 21.5 mm closed, sits open like the cartridge's first boot
-  { const g = await loadModel("ds.glb", { width: 0.133, rot: [0, 0, 0] }); place("ds", g, 0.0); A.dsSize = g.userData.size.toArray();
+  { const g = await loadModel("ds.glb", { width: 0.133, rot: [0, 0, 0] }); place("ds", g); g.position.y -= 2 * RW; g.userData.home.y -= 2 * RW; A.dsSize = g.userData.size.toArray();
     screenOf(g, /Screen/i, "ds"); }
   // #4 PSP-1000, piano black: 170 x 74 x 23 mm
-  { const g = await loadModel("psp.glb", { height: 0.074, rot: [0, Math.PI / 2, 0] }); place("psp", g); easel(SLOT.psp[0], SLOT.psp[1], 0.08); A.pspSize = g.userData.size.toArray(); }
+  { const g = await loadModel("psp.glb", { height: 0.074, rot: [0, Math.PI / 2, 0] }); place("psp", g); stand("psp", ...zr(g), 0.07, 0.04); A.pspSize = g.userData.size.toArray(); }
   // #5 Zune 30, brown: 112 x 61.5 x 14.6 mm (modelled below)
-  { const g = buildZune(M, peel, screens); place("zune", g); easel(SLOT.zune[0], SLOT.zune[1], 0.05); }
+  { const g = buildZune(M, peel, screens); place("zune", g); stand("zune", 0.0073, -0.0073, 0.044, 0.06); }
 
-  // ===== the cloth over #5: dusty grey linen draped over the Zune; drops off at the payoff =====
-  A.cloth = buildCloth(scene, home("zune"), lean);
+  // ===== the dust sheet over #5: simulated cloth (cloth.js), draped in its cubby; whipped off at the payoff =====
+  { scene.updateMatrixWorld(true); const z = P.zune, Hz = 0.112, Wz = 0.0615, Dz = 0.0146, m = z.matrixWorld;
+    const ax = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]; m.extractBasis(ax[0], ax[1], ax[2]); ax.forEach(a => a.normalize());
+    const boxes0 = [], c = new THREE.Vector3(0, Hz / 2, 0).applyMatrix4(m), topY = new THREE.Vector3(0, Hz, -Dz / 2).applyMatrix4(m).y;
+    const obbs = [{ c, ax, h: [Wz / 2 + 0.0008, Hz / 2 + 0.0008, Dz / 2 + 0.0008] }];
+    { const h0 = P.zune.userData.home; boxes0.push([h0.x - 0.024, h0.y - 0.004, h0.z - 0.06, h0.x + 0.024, h0.y + 0.008, h0.z + 0.014], [h0.x - 0.024, h0.y, h0.z - 0.03, h0.x + 0.024, h0.y + 0.06, h0.z - 0.008]); }
+    const boxes = boxes0.concat(boards.map(b => { const bb = new THREE.Box3().setFromObject(b); return [bb.min.x, bb.min.y, bb.min.z, bb.max.x, bb.max.y, bb.max.z]; }));
+    const ease = (a, b, u) => { const x = Math.max(0, Math.min(1, (u - a) / (b - a))); return x * x * (3 - 2 * x); };
+    const grabPath = (u) => new THREE.Vector3(0.025 * u, 0.025 * ease(0, 0.4, u) + 1.5 * Math.pow(Math.max(0, (u - 0.2) / 0.8), 2.1), 0.2 * ease(0, 0.42, u) + 0.12 * u);
+    const SIZE = 0.36, sim = simulateCloth({ size: SIZE, n: 64, center: new THREE.Vector3(c.x, 0, c.z + 0.035), top: topY, backZ: CZ - CD / 2 + 0.008 + 0.006, obbs, boxes, benchY: 0, grabPath, revealT: 0.85 });
+    const [lmap, lnor, lrough] = await texSet("assets/env/textures/rough_linen", [2.4, 2.4]);
+    const specks = canvasTex(512, 512, (g, w, h) => { const r = mulberry32(9); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h);
+      for (let i = 0; i < 3000; i++) { const v = 205 + r() * 50 | 0; g.fillStyle = `rgba(${v},${v},${v - 6},${r() * 0.5})`; g.fillRect(r() * w, r() * h, 1.5, 1.5); } }, true, [1, 1]);
+    const mat = new THREE.MeshPhysicalMaterial({ color: 0x6c6862, map: lmap, normalMap: lnor, normalScale: new THREE.Vector2(0.9, 0.9), roughnessMap: lrough, roughness: 1, sheen: 0.8, sheenRoughness: 0.55,
+      sheenColor: new THREE.Color(0xd9d0c2), side: THREE.DoubleSide, envMapIntensity: 0.35 });
+    if (lmap) { // the scan is blue: keep its weave, lose its colour (desaturate in the shader)
+      mat.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\n diffuseColor.rgb = vec3(dot(sampledDiffuseColor.rgb, vec3(0.30,0.59,0.11))) * 1.25 * diffuse;"); };
+      mat.customProgramCacheKey = () => "linen-grey"; }
+    const mesh = clothMesh(sim, SIZE, mat); scene.add(mesh);
+    A.cloth = { mesh, sim }; }
   return { M, P, A, screens, pucks, cab };
 }
 
@@ -164,7 +195,7 @@ function buildZune(M, peel, screens) {
   const g = new THREE.Group(), W = 0.0615, H = 0.112, D = 0.0146, k = 0.083 / 1000;    // metres per photo px (display scale)
   const px = (u, v) => [(u - 135 - 367.5) * k, H - (v - 5) * k];                         // photo px -> local (x, y), device spans u 135..870, v 5..1365
   // body: soft-rounded brown polycarbonate over a lime-green inner shell (the green shows as a thin band round every edge)
-  const brown = new THREE.MeshPhysicalMaterial({ color: 0x4a2f28, roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.18, sheen: 0.2, sheenColor: new THREE.Color(0x8a6a50),
+  const brown = new THREE.MeshPhysicalMaterial({ color: 0x31221e, roughness: 0.32, clearcoat: 0.8, clearcoatRoughness: 0.18, sheen: 0.2, sheenColor: new THREE.Color(0x8a6a50),
     normalMap: peel, normalScale: new THREE.Vector2(0.02, 0.02), envMapIntensity: 0.7 });
   const green = new THREE.MeshStandardMaterial({ color: 0x6d7a2a, roughness: 0.45, envMapIntensity: 0.6 });
   const blackGl = new THREE.MeshPhysicalMaterial({ color: 0x0d0d0f, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1.0 });
@@ -184,11 +215,18 @@ function buildZune(M, peel, screens) {
   // thin grey frame round the LCD (u 215..795, v 95..852) and the LCD itself (u 222..790, v 100..848) with the Zune menu
   { const [x0, y1] = px(213, 93), [x1, y0] = px(797, 853); const fr = new THREE.Mesh(rbox(x1 - x0, y1 - y0, 0.0004, 0.0008), greyFrame); fr.position.set((x0 + x1) / 2, (y0 + y1) / 2, zf + 0.0006); g.add(fr);
     const [a0, b1] = px(222, 100), [a1, b0] = px(790, 848);
-    const tex = canvasTex(480, 640, (c, w, h) => { c.fillStyle = "#050506"; c.fillRect(0, 0, w, h);
-      const gr = c.createRadialGradient(w * 0.7, h * 0.15, 10, w * 0.6, h * 0.4, h * 0.9); gr.addColorStop(0, "rgba(70,40,30,0.55)"); gr.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = gr; c.fillRect(0, 0, w, h);
-      c.font = '700 64px "Manrope", sans-serif'; c.textBaseline = "alphabetic";
-      ["music", "videos", "pictures", "social", "radio", "marketplace", "settings"].forEach((s, i) => { c.fillStyle = i === 0 ? "#ffffff" : "rgba(235,235,240,0.78)"; c.fillText(s, 30, 128 + i * 76); });
-      c.fillStyle = "rgba(235,235,240,0.8)"; c.fillRect(w - 26, h - 70, 12, 22); });
+    const tex = canvasTex(480, 640, (c, w, h) => {
+      // the Zune 30 main menu over its background art (warm abstract, as in refs cm_09 / cm_19): soft blurred blooms, then the big lowercase list
+      c.fillStyle = "#1a0f0c"; c.fillRect(0, 0, w, h); const rr = mulberry32(21);
+      c.filter = "blur(22px)";
+      for (const [x, y, r, col] of [[0.78, 0.18, 0.42, "#d4672a"], [0.25, 0.7, 0.5, "#7a2f1d"], [0.9, 0.62, 0.36, "#e3a04a"], [0.5, 0.95, 0.4, "#2a6d72"], [0.12, 0.15, 0.3, "#5a3a7a"]]) {
+        const g2 = c.createRadialGradient(x * w, y * h, 0, x * w, y * h, r * w); g2.addColorStop(0, col); g2.addColorStop(1, "rgba(0,0,0,0)"); c.fillStyle = g2; c.fillRect(0, 0, w, h); }
+      c.filter = "none";
+      for (let i = 0; i < 18; i++) { const x = rr() * w, y = rr() * h, r = 6 + rr() * 30; c.fillStyle = `rgba(255,${200 + rr() * 50 | 0},${150 + rr() * 60 | 0},${0.05 + rr() * 0.12})`; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+      c.fillStyle = "rgba(0,0,0,0.28)"; c.fillRect(0, 0, w, h);
+      c.font = '600 66px "Manrope", sans-serif'; c.textBaseline = "alphabetic";
+      ["music", "videos", "pictures", "social", "radio", "marketplace", "settings"].forEach((s, i) => { c.fillStyle = i === 0 ? "#ffffff" : "rgba(240,236,232,0.74)"; c.fillText(s, 28, 120 + i * 76); });
+      c.fillStyle = "rgba(240,236,232,0.85)"; c.fillRect(w - 24, 18, 14, 22); c.fillRect(w - 21, 14, 8, 4); });
     const lcd = new THREE.MeshStandardMaterial({ color: 0x050506, map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0, roughness: 0.15 }); lcd.userData.k = 1.15; screens.push({ key: "zune", mat: lcd });
     const s = new THREE.Mesh(new THREE.PlaneGeometry(a1 - a0, b1 - b0), lcd); s.position.set((a0 + a1) / 2, (b0 + b1) / 2, zf + 0.00085); g.add(s);
     const glass = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, y1 - y0), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.04, transparent: true, opacity: 0.06, clearcoat: 1, envMapIntensity: 1.6, depthWrite: false }));
@@ -218,27 +256,3 @@ function buildZune(M, peel, screens) {
   g.traverse(m => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
   g.userData.size = new THREE.Vector3(W, H, D); return g; }
 
-// ---------- the cloth: a 26 x 22 cm grey linen sheet draped over the leaning Zune ("tablecloth" drape: flat over the top, hanging past the edges) ----------
-function buildCloth(scene, at, lean) {
-  const SW = 0.36, SD = 0.3, N = 72, geo = new THREE.PlaneGeometry(SW, SD, N, N); geo.rotateX(-Math.PI / 2);
-  const pos = geo.attributes.position, flat = Float32Array.from(pos.array), drape = new Float32Array(pos.array.length);
-  const top = 0.112 * Math.cos(lean) + 0.004, hx = 0.0615 / 2 + 0.003, hz = 0.0146 / 2 + 0.02, rnd = mulberry32(5);
-  const ph = Array.from({ length: 9 }, () => [rnd() * 6, 14 + rnd() * 40, 0.002 + rnd() * 0.004]);
-  for (let i = 0; i < pos.count; i++) { const x = flat[i * 3], z = flat[i * 3 + 2];
-    const dx = Math.max(0, Math.abs(x) - hx), dz = Math.max(0, Math.abs(z) - hz), d = Math.hypot(dx, dz);
-    let yv = top - d * 1.02, ox = x, oz = z, sx = Math.sign(x), sz = Math.sign(z);
-    if (d > 0) { const f = Math.min(d, top) / (d || 1);                                        // fall straight down past the edge
-      ox = x - sx * dx * f * 0.82; oz = z - sz * dz * f * 0.82; }
-    if (yv < 0.0015) { const extra = 0.0015 - yv; yv = 0.0015; ox += sx * Math.min(extra, 0.05) * (dx / (d || 1)); oz += sz * Math.min(extra, 0.05) * (dz / (d || 1)); }   // pools on the shelf
-    const a = Math.atan2(z, x); let fold = 0; for (const [p, f, amp] of ph) fold += Math.sin(a * f / 6 + p) * amp;
-    const hang = Math.min(1, d / 0.03);                                                                       // folds only where it hangs
-    drape[i * 3] = ox + Math.cos(a) * fold * hang; drape[i * 3 + 1] = yv; drape[i * 3 + 2] = oz + Math.sin(a) * fold * hang; }
-  pos.array.set(drape); pos.needsUpdate = true; geo.computeVertexNormals();
-  const tex = canvasTex(512, 512, (c, w, h) => { const r = mulberry32(9); c.fillStyle = "#302f33"; c.fillRect(0, 0, w, h);
-    for (let y = 0; y < h; y += 2) { c.fillStyle = `rgba(${r() * 24 + 48 | 0},${r() * 24 + 47 | 0},${r() * 24 + 50 | 0},0.35)`; c.fillRect(0, y, w, 1); }
-    for (let x = 0; x < w; x += 2) { c.fillStyle = `rgba(60,56,50,${0.1 + r() * 0.12})`; c.fillRect(x, 0, 1, h); }
-    for (let i = 0; i < 1600; i++) { c.fillStyle = `rgba(170,165,155,${r() * 0.22})`; c.fillRect(r() * w, r() * h, 2, 2); } }, true, [3, 3]);
-  const nrm = heightNormal(256, 77, 3000, 0.7, 1.6, 1.6); nrm.repeat.set(5, 5);
-  const mat = new THREE.MeshStandardMaterial({ map: tex, normalMap: nrm, normalScale: new THREE.Vector2(0.5, 0.5), roughness: 0.95, side: THREE.DoubleSide, envMapIntensity: 0.35 }); mat.sheen = 0;
-  const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; m.position.copy(at); scene.add(m);
-  return { mesh: m, drape, flat, top, N }; }

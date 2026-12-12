@@ -37,7 +37,7 @@ Part 2 is YOUR gadget: comment it, the most-liked one gets made next. Subscribe 
 
 #2000s #nostalgia #shorts
 
-3D models (CC BY, sketchfab.com): "Sony PSP-1000 FREE" by F358 (Denis) · "Nintendo DS Lite" by zombitt · "Ipod - mp3 player" by Stgo Design · "Motorola RAZR V3" by PaulaHumanesDonoso. Zune modelled by technerd. Workbench props: Poly Haven (CC0).
+3D models (CC BY, sketchfab.com): "Sony PSP-1000 FREE" by F358 (Denis) · "Nintendo DS Lite" by zombitt · "Ipod - mp3 player" by Stgo Design. Razr V3 and Zune modelled by technerd. Workbench props, walnut and linen textures: Poly Haven (CC0).
 Sounds: Mixkit, Freesound (CC0), Wikimedia Commons (CC0).
 ```
 (No CC BY sound is used, so no sound credit lines are needed; the full list is in `sfx/SFX_CREDITS.md`.)

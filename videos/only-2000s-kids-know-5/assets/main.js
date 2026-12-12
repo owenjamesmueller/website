@@ -13,6 +13,7 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { buildWorld, mulberry32 } from "./world.js";
 import { buildBench } from "./bench.js";
+import { setCloth } from "./cloth.js";
 
 const B = window.BEATS, host = window.__world, W = 1080, H = 1920, SS = 1.5;
 const realRandom = Math.random; Math.random = mulberry32(1234);
@@ -31,7 +32,7 @@ const scene = new THREE.Scene();
   scene.environmentIntensity = 0.42; scene.environmentRotation = new THREE.Euler(0, 2.2, 0); }
 
 // set: the workbench, this time with a charcoal pegboard, the warm LED shelf just above the cabinet, the lamp on the left
-await buildBench(scene, { shelfY: 1.1, toolDY: 0.13, practical: 0.55, pegColor: 0x2a2c30 });
+await buildBench(scene, { shelfY: 1.1, toolDY: 0.34, practical: 0.55, pegColor: 0x2a2c30 });
 // the chrome tools sit right under the LED line: calm their glare so only real emitters glow
 scene.traverse(o => { if (!o.isMesh) return; for (const m of [].concat(o.material)) if (m && m.metalness > 0.5) { m.roughness = Math.max(m.roughness, 0.42); m.envMapIntensity = 0.35; m.roughness = Math.max(m.roughness, 0.55); if (m.color) m.color.multiplyScalar(0.55); } });
 
@@ -90,7 +91,7 @@ const click = (t, t0, d = 0.16) => { const u = seg(t, t0, t0 + d); return u > 0 
 const ORDER = ["ipod", "razr", "ds", "psp", "zune"], BT = { ipod: B.i1, razr: B.i2, ds: B.i3, psp: B.i4, zune: B.i5 };
 const OUTD = 0.55, BACKD = 0.5;
 const HERO = { ipod: [0.0, 0.035, 0.34], razr: [0.0, 0.02, 0.34], ds: [0.0, 0.055, 0.36], psp: [0.0, 0.045, 0.38], zune: [0.0, 0.07, 0.34] };
-const SPIN = { ipod: [0.6, 2.75], razr: [0.6, 2.75], ds: [0.6, 2.75], psp: [0.6, 2.75], zune: [B.zune - B.i5 + 0.0, B.cta - B.i5 + 0.05] };
+const SPIN = { ipod: [0.62, 1.95], razr: [0.3, 0.72], ds: [0.62, 1.95], psp: [0.62, 1.95], zune: [B.zune - B.i5 - 0.62, B.zune - B.i5 + 0.18] };
 const BACK = { ipod: 2.82, razr: 2.82, ds: 2.82, psp: 2.82, zune: B.cta - B.i5 + 0.1 };
 const OUT0 = { ipod: 0.05, razr: 0.05, ds: 0.05, psp: 0.05, zune: B.zune - B.i5 - 0.55 };
 function itemPose(k, t) {
@@ -102,59 +103,36 @@ function itemPose(k, t) {
   g.position.set(h.x + hv[0] * ey, h.y + hv[1] * ey, h.z + hv[2] * ez);
   const sp = seg(u, SPIN[k][0], SPIN[k][1]), turn = eInOut(sp) * Math.PI * 2;
   const upright = (k === "ds" ? 0.0 : hr.x) * (1 - e) + (k === "ds" ? 0.62 : -0.02) * e;     // stands up straight when out; the DS tips its base toward the lens
-  g.rotation.set(upright, turn + 0.18 * Math.sin(Math.PI * clamp01(u / 3)) * e * (1 - sp), 0);
+  const sway = 0.16 * Math.sin((u - SPIN[k][1]) * 2.1) * seg(u, SPIN[k][1], SPIN[k][1] + 0.5) * e;          // a slow display-turntable sway once it faces you
+  g.rotation.set(upright, turn + 0.18 * Math.sin(Math.PI * clamp01(u / 3)) * e * (1 - sp) + sway, 0);
   if (o > 0.999 && bk < 0.001) { const c = click(t, b + OUT0[k] + OUTD) * 0.002; g.position.z -= c; }
 }
 // Razr: closed in the cubby; flips open once it is out (snap), snaps shut before it goes back
-let razrTop = null, razrHinge = null;
-{ const g = P.razr, inner = g.children[0]; g.updateMatrixWorld(true);
-  const gi = new THREE.Matrix4().copy(g.matrixWorld).invert(), bb = new THREE.Box3(); inner.traverse(m => { if (m.isMesh) { m.geometry.computeBoundingBox(); bb.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld.clone().premultiply(gi))); } }); const hy = bb.min.y + (bb.max.y - bb.min.y) * 0.505;   // hinge at the barrel, half way up
-  // split every mesh at the hinge height (in the group's space), rebuild as two halves; the top half hangs off a hinge pivot
-  const lower = new THREE.Group(), pivot = new THREE.Group(); pivot.position.set(0, hy, 0);
-  const metas = []; inner.traverse(m => { if (m.isMesh) metas.push(m); });
-  for (const m of metas) { const geo = m.geometry.clone().applyMatrix4(m.matrixWorld.clone().premultiply(new THREE.Matrix4().copy(g.matrixWorld).invert()));
-    const tmp = new THREE.Mesh(geo, m.material); const [lo, hi] = splitLocal(tmp, 1, hy);
-    lo.material = hi.material = m.material; lower.add(lo); hi.geometry.translate(0, -hy, 0); pivot.add(hi); }
-  g.remove(inner); g.add(lower, pivot); razrTop = pivot;
-  // the screen half folds onto the keypad's face (+z); the model opens ~160 degrees, so closed = rotate ~ -2.8 rad about x
-  const zc = (new THREE.Box3().setFromObject(lower)).getCenter(new THREE.Vector3()).z; razrHinge = zc; }
-function splitLocal(mesh, axis, value) {
-  const g = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry, pos = g.attributes.position, n = pos.count / 3, keep = [[], []];
-  for (let i = 0; i < n; i++) { let c = 0; for (let k = 0; k < 3; k++) c += pos.getComponent(i * 3 + k, axis); keep[c / 3 > value ? 1 : 0].push(i); }
-  return keep.map(list => { const ng = new THREE.BufferGeometry();
-    for (const [name, at] of Object.entries(g.attributes)) { const sz = at.itemSize, arr = new at.array.constructor(list.length * 3 * sz);
-      list.forEach((tri, j) => arr.set(at.array.subarray(tri * 3 * sz, tri * 3 * sz + 3 * sz), j * 3 * sz)); ng.setAttribute(name, new THREE.BufferAttribute(arr, sz, at.normalized)); }
-    const m = new THREE.Mesh(ng, mesh.material); m.castShadow = m.receiveShadow = true; return m; }); }
-const RAZR_CLOSED = 2.85;
-function razrPose(t) { const b = B.i2, open = eBack(seg(t, b + 0.72, b + 0.9)) * (1 - eOut(seg(t, b + 2.55, b + 2.68)));
-  razrTop.rotation.x = RAZR_CLOSED * (1 - open); }
+const razrTop = P.razr.userData.pivot;
+const RAZR_OPEN = 0.38;
+function razrOpen(t) { const b = B.i2; return eBack(seg(t, b + 0.72, b + 0.9)) * (1 - eOut(seg(t, b + 2.55, b + 2.68))); }
+function razrPose(t) { razrTop.rotation.x = RAZR_OPEN + (Math.PI - RAZR_OPEN) * (1 - razrOpen(t)); }
 
-// ===== cloth: draped over #5 at frame 0; slides off and falls to the bench at "and number five"; rewinds back on in the last 0.45 s (loop) =====
-const CL = A.cloth, clPos = CL.mesh.geometry.attributes.position, CLN = clPos.count;
-const CDROP = B.i5 + 0.12, CEND = CDROP + 1.0, CBACK = B.DUR - 0.45;
+// ===== cloth: the simulated dust sheet (cloth.js) rests over #5; whipped off at "and number five"; the recording plays backwards in the last 0.45 s (loop) =====
+const CL = A.cloth, REV = (CL.sim.frames.length - 1) / CL.sim.fps;
+const CDROP = B.i5 + 0.12, CBACK = B.DUR - 0.45;
 function clothPose(t) {
-  let k = seg(t, CDROP, CEND); if (t > CBACK) k = 1 - eInOut(seg(t, CBACK, B.DUR - 0.03));
-  const D = CL.drape, fl = CL.flat, a = CL.mesh.position, floorY = -a.y + 0.0016;      // bench top in the cloth's local space
-  for (let i = 0; i < CLN; i++) { const x0 = D[i * 3], y0 = D[i * 3 + 1], z0 = D[i * 3 + 2];
-    // each point lets go with a delay that grows toward the back-top (the front edge is pulled first), then falls forward and down
-    const delay = 0.18 * clamp01((0.11 - z0) / 0.22) + 0.12 * clamp01(y0 / 0.12), u = clamp01((k * 1.0 - delay) / (1 - 0.3));
-    const fall = u * u, fwd = 0.22 * eOut(u), down = 0.75 * fall;
-    let x = x0 * (1 + 0.25 * u), y = y0 - down, z = z0 + fwd + 0.05 * Math.sin(u * Math.PI) * clamp01(y0 / 0.1);
-    if (z > 0.09 && y < 0.0016) { /* off the cubby floor: keeps falling to the bench */ }
-    const onShelf = z < 0.085; y = Math.max(y, onShelf ? 0.0016 : floorY + 0.002 * (1 + Math.sin(x * 90 + z * 70)));
-    clPos.setXYZ(i, x, y, z); }
-  clPos.needsUpdate = true; CL.mesh.geometry.computeVertexNormals(); CL.mesh.visible = !(k > 0.999 && t < CBACK) || true; }
+  let tt = -1; if (t >= CDROP) tt = t - CDROP; if (t > CBACK) tt = REV * (1 - seg(t, CBACK, B.DUR - 0.03));
+  CL.mesh.visible = !(tt >= REV - 0.001 && t <= CBACK + 0.001);
+  if (CL.mesh.visible) setCloth(CL.mesh, CL.sim, Math.min(tt, REV)); }
 
 // ===== lights per beat =====
 function lightsAt(t) {
   const lit = {}; for (const k of ORDER) lit[k] = seg(t, BT[k] - 0.2, BT[k] + 0.12);
   lit.zune = seg(t, B.zune - 0.25, B.zune + 0.35);
-  const allOn = seg(t, B.cta - 0.05, B.cta + 0.35), endOff = 1 - seg(t, B.DUR - 0.5, B.DUR - 0.05);   // CTA: all five lit; dims back to the dusty frame 0
-  for (const p of pucks) { const v = Math.max(lit[p.key], allOn) * endOff; p.light.intensity = p.max * v; p.lens.material.emissiveIntensity = 3.2 * v; }
-  for (const s of screens) { const b = BT[s.key], on = s.key === "zune" ? seg(t, B.i5 + 1.0, B.i5 + 1.3) : seg(t, b + 0.45, b + 0.75);
+  const allOn = seg(t, B.cta - 0.05, B.cta + 0.35) * 1, endOff = 1 - seg(t, B.DUR - 0.5, B.DUR - 0.05);   // CTA: all five lit; dims back to the dusty frame 0
+  for (const p of pucks) { const v = 0.28 + 0.72 * Math.max(lit[p.key], allOn) * endOff; p.light.intensity = p.max * v; p.lens.material.emissiveIntensity = 3.2 * v; }
+  for (const s of screens) { const b = BT[s.key] ?? B.i2; let on = s.key === "zune" ? seg(t, B.zune - 0.45, B.zune - 0.15) : seg(t, b + 0.45, b + 0.75);
+    if (s.key === "razr") on = seg(t, b + 0.82, b + 1.0) * (1 - seg(t, b + 2.5, b + 2.6));
+    if (s.key === "razr-out") on = seg(t, b + 0.25, b + 0.45) * (1 - seg(t, b + 0.7, b + 0.8)) + seg(t, b + 2.7, b + 2.9);
     const flick = on > 0 && on < 1 ? (Math.sin(t * 70) > 0 ? 1 : 0.5) : 1; s.mat.emissiveIntensity = s.mat.userData.k * Math.max(on, allOn * 0.9) * flick * endOff; }
-  warm.intensity = 0.35 * seg(t, B.zune - 0.1, B.zune + 0.6) * (1 - seg(t, B.cta + 0.2, B.cta + 0.8));
-  { const z = P.zune.position; warm.position.set(z.x + 0.05, z.y + 0.12, z.z + 0.12); }
+  warm.intensity = 0.12 * seg(t, B.zune - 0.1, B.zune + 0.6) * (1 - seg(t, B.cta + 0.2, B.cta + 0.8));
+  { const z = P.zune.position; warm.position.set(z.x + 0.16, z.y + 0.05, z.z + 0.02); }
   grade.uniforms.uLift.value = 0.45 * seg(t, B.zune, B.zune + 0.25) * (1 - seg(t, B.zune + 0.4, B.zune + 1.6));
   key.intensity = 9 * (0.75 + 0.25 * seg(t, B.i1 - 0.3, B.i1 + 0.4)) * (1 - 0.25 * seg(t, B.DUR - 0.5, B.DUR - 0.05));
 }
@@ -162,16 +140,16 @@ function lightsAt(t) {
 // ===== camera: wide on the dusty cabinet, then pushes to each item's hero spot (crane down the cabinet), back out for all five =====
 const k_ = (t, p, l) => ({ t, p, l });
 const cabC = [0, 0.33, A.cab.CZ];
-const WIDE = [0.07, 0.42, A.cab.CZ + 1.82], WIDE_L = [0.0, 0.43, A.cab.CZ];
+const WIDE = [0.2, 0.36, A.cab.CZ + 1.62], WIDE_L = [0.0, 0.385, A.cab.CZ];
 function heroAt(k) { const h = P[k].userData.home, v = HERO[k]; return [h.x + v[0], h.y + v[1], h.z + v[2]]; }
 function heroCam(k, dist, dx = 0.05, dy = 0.03, ly = 0.05) { const c = heroAt(k); return [[c[0] + dx, c[1] + ly + dy, c[2] + dist], [c[0], c[1] + ly, c[2]]]; }
 // look a little below each item, so it sits above the caption line (y 1186) and below the tracker
-const HC = { ipod: heroCam("ipod", 0.5, 0.05, 0.03, 0.026), razr: heroCam("razr", 0.82, -0.05, 0.03, 0.05), ds: heroCam("ds", 0.62, 0.05, 0.08, 0.016), psp: heroCam("psp", 0.78, -0.05, 0.05, -0.016), zune: heroCam("zune", 0.5, 0.05, 0.03, 0.03) };
-const CAM = [k_(0, WIDE, WIDE_L), k_(B.i1 - 0.35, [0.06, 0.42, A.cab.CZ + 1.62], WIDE_L)];
+const HC = { ipod: heroCam("ipod", 0.5, 0.05, 0.03, 0.026), razr: heroCam("razr", 0.64, -0.05, 0.03, 0.062), ds: heroCam("ds", 0.62, 0.05, 0.08, 0.016), psp: heroCam("psp", 0.78, -0.05, 0.05, -0.016), zune: heroCam("zune", 0.42, 0.05, 0.03, 0.03) };
+const CAM = [k_(0, WIDE, WIDE_L), k_(B.i1 - 0.35, [0.1, 0.4, A.cab.CZ + 1.42], [0.0, 0.39, A.cab.CZ])];
 for (const k of ["ipod", "razr", "ds", "psp"]) { const b = BT[k]; CAM.push(k_(b + 0.5, ...HC[k])); CAM.push(k_(b + 2.95, [HC[k][0][0] * 0.9, HC[k][0][1], HC[k][0][2] + 0.04], HC[k][1])); }
-CAM.push(k_(B.i5 + 0.15, [0.04, 0.2, A.cab.CZ + 1.0], [0, 0.12, A.cab.CZ]));                     // looking at the cloth
+CAM.push(k_(B.i5 + 0.15, [0.08, 0.16, A.cab.CZ + 0.9], [0, 0.11, A.cab.CZ]));                     // looking at the cloth
 CAM.push(k_(B.zune + 0.2, ...HC.zune)); CAM.push(k_(B.cta - 0.1, [HC.zune[0][0] * 0.6, HC.zune[0][1], HC.zune[0][2] + 0.05], HC.zune[1]));
-CAM.push(k_(B.cta + 0.75, [0.06, 0.42, A.cab.CZ + 1.7], WIDE_L)); CAM.push(k_(B.DUR, WIDE, WIDE_L));
+CAM.push(k_(B.cta + 0.75, [0.16, 0.37, A.cab.CZ + 1.55], WIDE_L)); CAM.push(k_(B.DUR, WIDE, WIDE_L));
 function camAt(t) { let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1].t) i++;
   const a = CAM[i], b = CAM[i + 1], u = eInOut(seg(t, a.t, b.t)); return [lerp3(a.p, b.p, u), lerp3(a.l, b.l, u)]; }
 

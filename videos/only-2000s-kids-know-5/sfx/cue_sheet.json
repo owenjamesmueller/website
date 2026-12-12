@@ -258,28 +258,22 @@
   "note": "tracker 05/05 (???)"
  },
  {
-  "t": 17.42,
+  "t": 17.47,
   "file": "whoosh/swoosh_wind_passing_mixkit-1167.wav",
   "gain": -5,
-  "note": "cloth slides off and falls"
+  "note": "cloth whipped off"
  },
  {
-  "t": 17.97,
-  "file": "impact/short_bass_hit_mixkit-2299.wav",
-  "gain": -18,
-  "note": "cloth lands on the bench"
- },
- {
-  "t": 17.85,
+  "t": 18.1,
   "file": "snap/plastic_bubble_click_mixkit-1124.wav",
   "gain": -9,
   "note": "Zune screen on"
  },
  {
-  "t": 18.35,
+  "t": 18.2,
   "file": "swish/quick_swoosh_accent_mixkit-1464.wav",
   "gain": -13,
-  "note": "Zune slides out"
+  "note": "Zune slides out and turns"
  },
  {
   "t": 18.6,
