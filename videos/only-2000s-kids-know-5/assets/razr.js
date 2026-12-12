@@ -89,7 +89,7 @@ function outerScreen() {                        // 96 x 80 external display
 
 export function buildRazr(screens, normal) {
   const g = new THREE.Group(), L = mm(91), T = mm(7), ZH = mm(3.5), W = mm(53);
-  const alu = new THREE.MeshPhysicalMaterial({ color: 0xc3c6cb, metalness: 1, roughness: 0.34, envMapIntensity: 0.95, normalMap: normal, normalScale: new THREE.Vector2(0.06, 0.06), clearcoat: 0.15, clearcoatRoughness: 0.4 });
+  const alu = new THREE.MeshPhysicalMaterial({ color: 0xb0b3b8, metalness: 1, roughness: 0.36, envMapIntensity: 0.95, normalMap: normal, normalScale: new THREE.Vector2(0.06, 0.06), clearcoat: 0.15, clearcoatRoughness: 0.4 });
   const aluDark = new THREE.MeshPhysicalMaterial({ color: 0x7c8086, metalness: 1, roughness: 0.32, envMapIntensity: 0.9 });
   const chrome = new THREE.MeshStandardMaterial({ color: 0xd8dade, metalness: 1, roughness: 0.12, envMapIntensity: 1.1 });
   const glass = new THREE.MeshPhysicalMaterial({ color: 0x050607, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.2 });

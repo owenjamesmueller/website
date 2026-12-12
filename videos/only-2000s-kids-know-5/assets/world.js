@@ -144,7 +144,7 @@ export async function buildWorld(scene) {
   // #1 iPod 5th generation (video), white, 30 GB: 103.5 x 61.8 x 11 mm
   { const g = await loadModel("ipod.glb", { height: 0.1035 }); place("ipod", g); stand("ipod", ...zr(g), 0.044, 0.058);
     const mats = []; g.traverse(m => { if (!m.isMesh) return; const mt = m.material; mats.push(mt.name);
-      if (mt.name === "initialShadingGroup") { m.material = new THREE.MeshPhysicalMaterial({ color: 0xf1f1ef, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 0.45, sheen: 0 }); return; }   // white polycarbonate front
+      if (mt.name === "initialShadingGroup") { m.material = new THREE.MeshPhysicalMaterial({ color: 0xdedfdc, roughness: 0.16, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 0.45, sheen: 0 }); return; }   // white polycarbonate front
       if (mt.name === "blinn4SG") { m.material = new THREE.MeshPhysicalMaterial({ color: 0xc9ccd0, metalness: 1, roughness: 0.14, envMapIntensity: 0.9 }); return; }
       if (mt.name === "blinn2SG") return;
       if ("transmission" in mt) mt.transmission = 0; mt.metalnessMap = mt.roughnessMap = null; mt.metalness = 0; mt.roughness = 0.3; mt.envMapIntensity = 0.55; mt.needsUpdate = true; });

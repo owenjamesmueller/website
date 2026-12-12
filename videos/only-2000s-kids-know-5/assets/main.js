@@ -59,7 +59,7 @@ const gtao = new GTAOPass(scene, camera, W * SS, H * SS); gtao.blendIntensity = 
 gtao.updateGtaoMaterial({ radius: 0.012, distanceExponent: 1.4, thickness: 1.5, scale: 1.0, samples: 16 });
 gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 5, rings: 2, samples: 16 });
 composer.addPass(gtao);
-const bloom = new UnrealBloomPass(new THREE.Vector2(W * SS, H * SS), 0.32, 0.35, 0.985); composer.addPass(bloom);
+const bloom = new UnrealBloomPass(new THREE.Vector2(W * SS, H * SS), 0.22, 0.35, 0.99); composer.addPass(bloom);
 const bokeh = new BokehPass(scene, camera, { focus: 2.0, aperture: 0.004, maxblur: 0.003 }); composer.addPass(bokeh);
 composer.addPass(new OutputPass());
 const grade = new ShaderPass({
@@ -144,7 +144,7 @@ const WIDE = [0.2, 0.36, A.cab.CZ + 1.62], WIDE_L = [0.0, 0.385, A.cab.CZ];
 function heroAt(k) { const h = P[k].userData.home, v = HERO[k]; return [h.x + v[0], h.y + v[1], h.z + v[2]]; }
 function heroCam(k, dist, dx = 0.05, dy = 0.03, ly = 0.05) { const c = heroAt(k); return [[c[0] + dx, c[1] + ly + dy, c[2] + dist], [c[0], c[1] + ly, c[2]]]; }
 // look a little below each item, so it sits above the caption line (y 1186) and below the tracker
-const HC = { ipod: heroCam("ipod", 0.5, 0.05, 0.03, 0.026), razr: heroCam("razr", 0.64, -0.05, 0.03, 0.062), ds: heroCam("ds", 0.62, 0.05, 0.08, 0.016), psp: heroCam("psp", 0.78, -0.05, 0.05, -0.016), zune: heroCam("zune", 0.42, 0.05, 0.03, 0.03) };
+const HC = { ipod: heroCam("ipod", 0.5, 0.05, 0.03, 0.026), razr: heroCam("razr", 0.64, -0.05, 0.03, 0.062), ds: heroCam("ds", 0.62, 0.05, 0.08, 0.016), psp: heroCam("psp", 0.78, -0.05, 0.05, -0.016), zune: heroCam("zune", 0.56, 0.05, 0.03, 0.022) };
 const CAM = [k_(0, WIDE, WIDE_L), k_(B.i1 - 0.35, [0.1, 0.4, A.cab.CZ + 1.42], [0.0, 0.39, A.cab.CZ])];
 for (const k of ["ipod", "razr", "ds", "psp"]) { const b = BT[k]; CAM.push(k_(b + 0.5, ...HC[k])); CAM.push(k_(b + 2.95, [HC[k][0][0] * 0.9, HC[k][0][1], HC[k][0][2] + 0.04], HC[k][1])); }
 CAM.push(k_(B.i5 + 0.15, [0.08, 0.16, A.cab.CZ + 0.9], [0, 0.11, A.cab.CZ]));                     // looking at the cloth
